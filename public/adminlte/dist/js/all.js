@@ -81,19 +81,21 @@ document.addEventListener("livewire:init", () => {
  * ========= ZOOM GAMBAR =========
  */
 
-document.addEventListener("livewire:navigated", () => {
-    document.querySelectorAll(".zoomable").forEach((img) => {
-        img.addEventListener("click", () => {
-            const modalImg = document.getElementById("zoomImage");
-            modalImg.src = img.dataset.src;
+document.addEventListener('click', function (e) {
 
-            const modal = new bootstrap.Modal(
-                document.getElementById("zoomModal"),
-            );
+    const img = e.target.closest('.zoomable');
 
-            modal.show();
-        });
-    });
+    if (!img) return;
+
+    const modalImg = document.getElementById('zoomImage');
+
+    modalImg.src = img.dataset.src;
+
+    const modal = new bootstrap.Modal(
+        document.getElementById('zoomModal')
+    );
+
+    modal.show();
 });
 
 /**

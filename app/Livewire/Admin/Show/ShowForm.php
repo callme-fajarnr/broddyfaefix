@@ -50,14 +50,8 @@ class ShowForm extends Component
 
         if ($this->mode === 'create') {
             $this->createShow();
-
-            // panggil event JS
-            $this->dispatch('show-created');
         } else {
             $this->updateShow();
-
-            // panggil event JS
-            $this->dispatch('show-updated');
         }
     }
 

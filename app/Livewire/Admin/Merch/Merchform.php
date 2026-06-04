@@ -61,14 +61,8 @@ class MerchForm extends Component
 
         if ($this->mode === 'create') {
             $this->createMerch();
-
-            // panggil event JS
-            $this->dispatch('merch-created');
         } else {
             $this->updateMerch();
-
-            // panggil event JS
-            $this->dispatch('merch-updated');
         }
     }
 

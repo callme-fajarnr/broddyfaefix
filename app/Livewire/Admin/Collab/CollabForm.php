@@ -68,14 +68,8 @@ class CollabForm extends Component
 
         if ($this->mode === 'create') {
             $this->createCollab();
-
-            // panggil event JS
-            $this->dispatch('collab-created');
         } else {
             $this->updateCollab();
-
-            // panggil event JS
-            $this->dispatch('collab-updated');
         }
     }
 

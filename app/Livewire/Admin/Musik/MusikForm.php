@@ -41,100 +41,129 @@ class MusikForm extends Component
     public function save()
     {
         $rules = [
-            'judul'       => 'required|string|max:255',
-            'ciptaan'     => 'required|string|max:255',
-            'link_direct' => 'nullable|url',
+            'judul'        => 'required|string|max:255',
+            'ciptaan'      => 'required|string|max:255',
+            'link_direct'  => 'nullable|url',
             'link_spotify' => 'nullable|url',
-            'link_itunes' => 'nullable|url',
+            'link_itunes'  => 'nullable|url',
+            'cover' => $this->mode === 'create'
+                ? 'required|image|mimes:jpg,jpeg,png|max:5120'
+                : 'nullable|image|mimes:jpg,jpeg,png|max:5120',
         ];
-
-        if ($this->mode === 'create') {
-            $rules['cover'] = 'required|image|mimes:png,jpg,jpeg|max:5120';
-        } else {
-            $rules['cover'] = 'nullable|image|mimes:png,jpg,jpeg|max:5120';
-        }
 
         $this->validate($rules);
 
         if ($this->mode === 'create') {
             $this->createMusik();
-
-            // panggil event JS
-            $this->dispatch('musik-created');
         } else {
             $this->updateMusik();
-
-            // panggil event JS
-            $this->dispatch('musik-updated');
         }
     }
 
     private function createMusik()
     {
         try {
-            $random   = rand(10000, 99999);
-            $filename = 'Musik_' . $random . '.' . $this->cover->getClientOriginalExtension();
 
-            $this->cover->storeAs('img/', $filename, 'public');
+            $filename = 'Musik_' .
+                time() .
+                '.' .
+                $this->cover->getClientOriginalExtension();
+
+            $this->cover->storeAs(
+                'img/musik',
+                $filename,
+                'public'
+            );
 
             Musik::create([
-                'cover'       => $filename,
-                'judul'       => $this->judul,
-                'ciptaan'     => $this->ciptaan,
-                'link_direct' => $this->link_direct,
+                'cover'        => $filename,
+                'judul'        => $this->judul,
+                'ciptaan'      => $this->ciptaan,
+                'link_direct'  => $this->link_direct,
                 'link_spotify' => $this->link_spotify,
-                'link_itunes' => $this->link_itunes,
+                'link_itunes'  => $this->link_itunes,
             ]);
 
             $this->resetForm();
+
             $this->dispatch('musik-created');
-        } catch (\Exception $e) {
-            $this->dispatch('failed-create-musik', message: $e->getMessage());
+        } catch (\Throwable $e) {
+
+            logger()->error($e);
+
+            $this->dispatch(
+                'failed-create-musik',
+                message: $e->getMessage()
+            );
         }
     }
 
     private function updateMusik()
     {
         try {
+
             $data = [
-                'judul'       => $this->judul,
-                'ciptaan'     => $this->ciptaan,
-                'link_direct' => $this->link_direct,
+                'judul'        => $this->judul,
+                'ciptaan'      => $this->ciptaan,
+                'link_direct'  => $this->link_direct,
                 'link_spotify' => $this->link_spotify,
-                'link_itunes' => $this->link_itunes,
+                'link_itunes'  => $this->link_itunes,
             ];
 
-            if ($this->cover && is_object($this->cover)) {
-                if (!empty($this->existingCover) && Storage::disk('public')->exists('img/' . $this->existingCover)) {
-                    Storage::disk('public')->delete('img/' . $this->existingCover);
+            if ($this->cover) {
+
+                if (
+                    $this->existingCover &&
+                    Storage::disk('public')->exists(
+                        'img/musik/' . $this->existingCover
+                    )
+                ) {
+                    Storage::disk('public')->delete(
+                        'img/musik/' . $this->existingCover
+                    );
                 }
 
-                $random   = rand(10000, 99999);
-                $filename = 'Musik_' . $random . '.' . $this->cover->getClientOriginalExtension();
+                $filename = 'Musik_' .
+                    time() .
+                    '.' .
+                    $this->cover->getClientOriginalExtension();
 
-                $this->cover->storeAs('img/Musik', $filename, 'public');
+                $this->cover->storeAs(
+                    'img/musik',
+                    $filename,
+                    'public'
+                );
+
                 $data['cover'] = $filename;
-            } else {
-                $data['cover'] = $this->existingCover;
             }
 
             $this->musik->update($data);
 
             $this->resetForm();
+
             $this->dispatch('musik-updated');
-        } catch (\Exception $e) {
-            $this->dispatch('failed-update-musik', message: $e->getMessage());
+        } catch (\Throwable $e) {
+
+            logger()->error($e);
+
+            $this->dispatch(
+                'failed-update-musik',
+                message: $e->getMessage()
+            );
         }
     }
 
     private function resetForm()
     {
-        $this->cover       = null;
-        $this->judul       = '';
-        $this->ciptaan     = '';
-        $this->link_direct = '';
-        $this->link_spotify = '';
-        $this->link_itunes = '';
+        $this->reset([
+            'cover',
+            'existingCover',
+            'judul',
+            'ciptaan',
+            'link_direct',
+            'link_spotify',
+            'link_itunes',
+        ]);
     }
 
     #[Layout('layout.auth')]
