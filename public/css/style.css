@@ -6,8 +6,10 @@ html {
     margin: 0;
     padding: 0;
     font-family: Arial, sans-serif;
-    min-height: 100%; /* cukup min-height */
-    overflow-x: hidden; /* biar tidak ada scroll horizontal */
+    min-height: 100%;
+    /* cukup min-height */
+    overflow-x: hidden;
+    /* biar tidak ada scroll horizontal */
 }
 
 /* navbar */
@@ -139,6 +141,7 @@ html {
 
 /* Responsive rules */
 @media (max-width: 768px) {
+
     /* sembunyikan menu utama */
     .nav-left a,
     .nav-right a:not(.cart-mobile) {
@@ -190,20 +193,25 @@ html {
 /* kontainer home */
 .container-home {
     margin: 0 auto;
-    padding: 0 20px; /* jarak kanan-kiri halaman */
+    padding: 0 20px;
+    /* jarak kanan-kiri halaman */
     box-sizing: border-box;
 }
 
 /* home thumbnail */
 .gallery-wrapper {
     width: 100%;
-    overflow-x: auto; /* default scroll horizontal */
+    overflow-x: auto;
+    /* default scroll horizontal */
     overflow-y: hidden;
     padding: 0;
     box-sizing: border-box;
-    scroll-snap-type: x mandatory; /* snap foto horizontal */
-    scrollbar-width: none; /* hilangkan scrollbar Firefox */
-    -ms-overflow-style: none; /* hilangkan scrollbar IE lama */
+    scroll-snap-type: x mandatory;
+    /* snap foto horizontal */
+    scrollbar-width: none;
+    /* hilangkan scrollbar Firefox */
+    -ms-overflow-style: none;
+    /* hilangkan scrollbar IE lama */
 }
 
 /* Hilangkan scrollbar Chrome/Safari */
@@ -219,7 +227,8 @@ html {
 }
 
 .gallery-item {
-    flex: 0 0 calc(100% / 2.75); /* 2 ¾ foto per layar */
+    flex: 0 0 calc(100% / 2.75);
+    /* 2 ¾ foto per layar */
     height: 87vh;
     overflow: hidden;
     scroll-snap-align: start;
@@ -243,19 +252,24 @@ html {
     .gallery-wrapper {
         overflow-x: hidden;
         overflow-y: auto;
-        scroll-snap-type: y mandatory; /* snap vertical */
-        height: 100vh; /* tinggi penuh layar */
+        scroll-snap-type: y mandatory;
+        /* snap vertical */
+        height: 100vh;
+        /* tinggi penuh layar */
     }
 
     .gallery {
-        flex-direction: column; /* ubah layout jadi kolom */
+        flex-direction: column;
+        /* ubah layout jadi kolom */
         padding-left: 0;
         padding-right: 0;
     }
 
     .gallery-item {
-        flex: 0 0 auto; /* biar tiap item tingginya sesuai */
-        height: 100vh; /* satu foto full layar */
+        flex: 0 0 auto;
+        /* biar tiap item tingginya sesuai */
+        height: 100vh;
+        /* satu foto full layar */
     }
 }
 
@@ -264,8 +278,10 @@ html {
     display: flex;
     flex-direction: row;
     width: 100vw;
-    height: 85vh; /* penuh layar */
-    overflow: hidden; /* hilangkan scroll body */
+    height: 85vh;
+    /* penuh layar */
+    overflow: hidden;
+    /* hilangkan scroll body */
 }
 
 /* Kolom kiri */
@@ -284,7 +300,8 @@ html {
     justify-content: flex-start;
     align-items: center;
     height: 100%;
-    overflow: hidden; /* biar scroll hanya di dalam */
+    overflow: hidden;
+    /* biar scroll hanya di dalam */
     padding: 20px;
     box-sizing: border-box;
 }
@@ -309,7 +326,8 @@ html {
 }
 
 .scroll-content::-webkit-scrollbar {
-    display: none; /* sembunyi scrollbar */
+    display: none;
+    /* sembunyi scrollbar */
 }
 
 /* ====== MENU ATAS ====== */
@@ -324,15 +342,18 @@ html {
     z-index: 10;
     border-bottom: 0px solid #eee;
 }
+
 .top-menu a {
     color: #000;
     text-decoration: none;
     margin: 0 5px;
     transition: color 0.3s ease;
 }
+
 .top-menu a.active {
     font-weight: 700;
-    color: #4caf50; /* warna aktif */
+    color: #4caf50;
+    /* warna aktif */
     /* border-bottom: 2px solid #4caf50; */
     padding-bottom: 3px;
 }
@@ -343,6 +364,7 @@ html {
     justify-content: center;
     margin: 30px 0;
 }
+
 .image-center img {
     max-width: 400px;
     width: 100%;
@@ -357,6 +379,7 @@ html {
     line-height: 1.6;
     margin-bottom: 60px;
 }
+
 .content-text p {
     margin-bottom: 20px;
     color: #000;
@@ -367,12 +390,15 @@ html {
     line-height: 1.8;
     color: #000;
 }
+
 .contact-links p {
     margin-bottom: 15px;
 }
+
 .contact-links strong {
     font-weight: 600;
 }
+
 .contact-links a {
     color: #1cde12de;
     text-decoration: underline;
@@ -381,13 +407,15 @@ html {
 /* ====== RESPONSIVE ====== */
 @media (max-width: 768px) {
     .container-3 {
-        flex-direction: column; /* stack vertikal */
+        flex-direction: column;
+        /* stack vertikal */
         height: 100vh;
     }
 
     .section-left,
     .section-right {
-        display: none; /* hilang di HP */
+        display: none;
+        /* hilang di HP */
     }
 
     .section-center {
@@ -424,7 +452,8 @@ html {
     border-top: 1px solid #eee;
     font-size: 10px;
     padding: 5px 0;
-    z-index: 100; /* biar di atas elemen lain */
+    z-index: 100;
+    /* biar di atas elemen lain */
 }
 
 .footer-content {
@@ -432,7 +461,8 @@ html {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    padding: 0 30px; /* jarak kanan kiri */
+    padding: 0 30px;
+    /* jarak kanan kiri */
     margin-top: 15px;
 }
 
@@ -473,43 +503,53 @@ html {
 /* ===================== */
 @media (max-width: 768px) {
     .footer-content {
-        flex-direction: column; /* stack ke bawah */
-        align-items: center; /* ✅ konten di tengah */
+        flex-direction: column;
+        /* stack ke bawah */
+        align-items: center;
+        /* ✅ konten di tengah */
         justify-content: center;
-        text-align: center; /* teks & link rata tengah */
+        text-align: center;
+        /* teks & link rata tengah */
         padding: 10px 15px;
-        gap: 15px; /* jarak antar bagian */
+        gap: 15px;
+        /* jarak antar bagian */
         margin-top: auto;
     }
 
     .footer-left {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center; /* ✅ link rata tengah */
+        justify-content: center;
+        /* ✅ link rata tengah */
         gap: 10px;
     }
 
     .footer-right {
         width: 100%;
         display: flex;
-        flex-direction: column; /* form ke bawah */
-        align-items: center; /* ✅ center */
+        flex-direction: column;
+        /* form ke bawah */
+        align-items: center;
+        /* ✅ center */
         gap: 10px;
     }
 
     .newsletter-form {
         width: 100%;
-        max-width: 300px; /* ✅ biar kecil & pas */
+        max-width: 300px;
+        /* ✅ biar kecil & pas */
         display: flex;
     }
 
     .newsletter-form input {
         flex: 1;
-        font-size: 12px; /* lebih kecil */
+        font-size: 12px;
+        /* lebih kecil */
     }
 
     .newsletter-form button {
-        font-size: 12px; /* tombol lebih kecil */
+        font-size: 12px;
+        /* tombol lebih kecil */
         padding: 4px 8px;
     }
 }
@@ -517,14 +557,18 @@ html {
 /* TOUR SCHEDULE */
 /* kontainer show */
 .container-show {
-    width: 100%; /* penuh lebar layar */
+    width: 100%;
+    /* penuh lebar layar */
     margin: 0 auto;
-    padding: 40px 20px; /* jarak dalam: atas-bawah 40px, kiri-kanan 20px */
+    padding: 40px 20px;
+    /* jarak dalam: atas-bawah 40px, kiri-kanan 20px */
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start; /* biar isi mulai dari atas, bukan tengah */
-    min-height: calc(92vh - 60px); /* isi minimal tinggi layar - footer */
+    justify-content: flex-start;
+    /* biar isi mulai dari atas, bukan tengah */
+    min-height: calc(92vh - 60px);
+    /* isi minimal tinggi layar - footer */
 }
 
 .top-menu-show {
@@ -538,15 +582,18 @@ html {
     z-index: 10;
     border-bottom: 0px solid #eee;
 }
+
 .top-menu-show a {
     color: #000;
     text-decoration: none;
     margin: 0 5px;
     transition: color 0.3s ease;
 }
+
 .top-menu-show a.active {
     font-weight: 700;
-    color: #4caf50; /* warna aktif */
+    color: #4caf50;
+    /* warna aktif */
     border-bottom: 2px solid #4caf50;
     padding-bottom: 3px;
 }
@@ -554,7 +601,8 @@ html {
 /* === Container Full Width === */
 .tour-container {
     width: 100%;
-    padding: 60px 0; /* jarak atas bawah */
+    padding: 60px 0;
+    /* jarak atas bawah */
 }
 
 /* === Judul Section === */
@@ -572,7 +620,8 @@ html {
     justify-content: space-between;
     align-items: center;
     padding: 20px 30px;
-    border-bottom: 1px solid #ddd; /* garis pemisah */
+    border-bottom: 1px solid #ddd;
+    /* garis pemisah */
     position: relative;
 }
 
@@ -611,6 +660,7 @@ html {
     font-weight: bold;
     transition: background 0.3s ease;
 }
+
 .btn-ticket:hover {
     background-color: #b0060f;
 }
@@ -618,8 +668,10 @@ html {
 /* === Responsive untuk layar kecil === */
 @media (max-width: 768px) {
     .container-show {
-        margin-top: 5px; /* lebih mepet ke atas */
-        padding-top: 10px; /* opsional, biar isi tidak terlalu nempel */
+        margin-top: 5px;
+        /* lebih mepet ke atas */
+        padding-top: 10px;
+        /* opsional, biar isi tidak terlalu nempel */
     }
 
     .tour-item {
@@ -646,6 +698,182 @@ html {
     }
 }
 
+.show-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+.show-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.show-title {
+    font-family: 'Jake Bitch Dude', sans-serif;
+    font-size: 48px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.show-subtitle {
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.show-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.show-card {
+    background: #fff;
+    border: 1px solid #ececec;
+    border-radius: 22px;
+
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    padding: 24px;
+
+    transition: .3s;
+}
+
+.show-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .08);
+}
+
+.show-date {
+    min-width: 100px;
+    text-align: center;
+}
+
+.show-date .month {
+    display: block;
+    font-size: 14px;
+    text-transform: uppercase;
+    color: #777;
+    letter-spacing: 2px;
+}
+
+.show-date .day {
+    display: block;
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.show-date .year {
+    display: block;
+    color: #888;
+    font-size: 13px;
+}
+
+.show-content {
+    flex: 1;
+}
+
+.event-name {
+    margin-bottom: 10px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.show-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: #666;
+    font-size: 14px;
+}
+
+.show-meta i {
+    margin-right: 5px;
+}
+
+.show-action {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    gap: 12px;
+}
+
+.status {
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.available {
+    background: rgba(25, 135, 84, .12);
+    color: #198754;
+}
+
+.sold {
+    background: rgba(220, 53, 69, .12);
+    color: #dc3545;
+}
+
+.ticket-btn {
+    background: #111;
+    color: #fff;
+    text-decoration: none;
+
+    padding: 10px 24px;
+    border-radius: 999px;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    transition: .3s;
+}
+
+.ticket-btn:hover {
+    background: #000;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.empty-show {
+    text-align: center;
+    padding: 100px 20px;
+    color: #777;
+}
+
+.empty-show i {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+@media (max-width:768px) {
+
+    .show-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .show-date {
+        text-align: left;
+    }
+
+    .show-action {
+        width: 100%;
+        align-items: stretch;
+    }
+
+    .ticket-btn {
+        text-align: center;
+    }
+}
+
 /* MERCH */
 /* ===== PRODUCT CONTAINER ===== */
 .product-container {
@@ -662,7 +890,8 @@ html {
     text-align: center;
     position: relative;
     background: #fff;
-    padding: 0 20px 20px 20px; /* kanan kiri ada ruang 20px */
+    padding: 0 20px 20px 20px;
+    /* kanan kiri ada ruang 20px */
     transition: transform 0.3s ease;
     overflow: hidden;
 }
@@ -673,12 +902,15 @@ html {
 
 /* ===== IMAGE MENIPIS ===== */
 .product-item img {
-    width: 100%; /* penuh dalam area padding */
-    max-width: 380px; /* opsional: biar nggak terlalu lebar */
+    width: 100%;
+    /* penuh dalam area padding */
+    max-width: 380px;
+    /* opsional: biar nggak terlalu lebar */
     aspect-ratio: 1/1;
     object-fit: cover;
     display: block;
-    margin: 0 auto 15px; /* center horizontal */
+    margin: 0 auto 15px;
+    /* center horizontal */
 }
 
 /* ===== INFO ===== */
@@ -748,21 +980,25 @@ html {
 /* Grid */
 .releases-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)); /* fix 3 kolom desktop */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* fix 3 kolom desktop */
     gap: 40px;
-    justify-items: center; /* item selalu di tengah kalau lebih kecil */
+    justify-items: center;
+    /* item selalu di tengah kalau lebih kecil */
 }
 
 /* Item */
 .release-item {
     text-align: center;
     width: 100%;
-    max-width: 420px; /* biar kotak nggak terlalu besar */
+    max-width: 420px;
+    /* biar kotak nggak terlalu besar */
 }
 
 .release-item img {
     width: 100%;
-    aspect-ratio: 1 / 1; /* kotak */
+    aspect-ratio: 1 / 1;
+    /* kotak */
     object-fit: cover;
     margin-bottom: 15px;
     display: block;
@@ -776,14 +1012,16 @@ html {
 /* Responsive */
 @media (max-width: 1024px) {
     .releases-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Tablet: 2 */
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        /* Tablet: 2 */
         gap: 30px;
     }
 }
 
 @media (max-width: 768px) {
     .releases-grid {
-        grid-template-columns: 1fr; /* HP: 1 */
+        grid-template-columns: 1fr;
+        /* HP: 1 */
         gap: 20px;
     }
 }
@@ -792,8 +1030,10 @@ html {
 /* ====== LAYOUT 3 BAGIAN ====== */
 .container-3-film {
     display: flex;
-    height: 86vh; /* tinggi viewport */
-    overflow: hidden; /* biar scroll tidak ke body */
+    height: 86vh;
+    /* tinggi viewport */
+    overflow: hidden;
+    /* biar scroll tidak ke body */
 }
 
 /* kiri & kanan (tetap fix) */
@@ -809,7 +1049,8 @@ html {
     padding: 20px;
     box-sizing: border-box;
 
-    overflow-y: auto; /* scroll hanya di bagian tengah */
+    overflow-y: auto;
+    /* scroll hanya di bagian tengah */
     scroll-behavior: smooth;
 }
 
@@ -820,14 +1061,17 @@ html {
 
 /* video */
 .video-wrapper-film {
-    margin: 0 auto 40px auto; /* selalu center */
+    margin: 0 auto 40px auto;
+    /* selalu center */
     width: 100%;
-    max-width: 945px; /* biar nggak terlalu lebar di layar besar */
+    max-width: 945px;
+    /* biar nggak terlalu lebar di layar besar */
 }
 
 .video-embed-film {
     position: relative;
-    padding-bottom: 56.25%; /* 16:9 */
+    padding-bottom: 56.25%;
+    /* 16:9 */
     height: 0;
     overflow: hidden;
 }
@@ -836,7 +1080,8 @@ html {
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%; /* penuh sesuai wrapper */
+    width: 100%;
+    /* penuh sesuai wrapper */
     height: 100%;
     border-radius: 8px;
 }
@@ -853,17 +1098,22 @@ html {
 /* Tablet (<= 992px) */
 @media (max-width: 992px) {
     .container-3-film {
-        height: auto; /* jangan paksa tinggi 86vh */
+        height: auto;
+        /* jangan paksa tinggi 86vh */
         flex-direction: column;
     }
+
     .section-left-film,
     .section-right-film {
-        display: none; /* sembunyikan kolom kiri & kanan */
+        display: none;
+        /* sembunyikan kolom kiri & kanan */
     }
+
     .scroll-content-film {
         max-width: 100%;
         height: auto;
-        overflow-y: visible; /* biar scroll pakai body */
+        overflow-y: visible;
+        /* biar scroll pakai body */
     }
 }
 
@@ -873,9 +1123,11 @@ html {
         padding-left: 5px;
         padding-right: 2px;
     }
+
     .video-info-film {
         font-size: 12px;
     }
+
     .video-embed-film iframe {
         border-radius: 6px;
         padding-right: 3px;
@@ -885,8 +1137,10 @@ html {
 /* ===== COLLAB ===== */
 .container-3-colab {
     display: flex;
-    height: 86vh; /* tinggi viewport */
-    overflow: hidden; /* biar scroll tidak ke body */
+    height: 86vh;
+    /* tinggi viewport */
+    overflow: hidden;
+    /* biar scroll tidak ke body */
 }
 
 /* kiri & kanan (tetap fix) */
@@ -902,7 +1156,8 @@ html {
     padding: 20px;
     box-sizing: border-box;
 
-    overflow-y: auto; /* scroll hanya di bagian tengah */
+    overflow-y: auto;
+    /* scroll hanya di bagian tengah */
     scroll-behavior: smooth;
 }
 
@@ -913,14 +1168,17 @@ html {
 
 /* video */
 .colab-wrapper-colab {
-    margin: 0 auto 40px auto; /* selalu center */
+    margin: 0 auto 40px auto;
+    /* selalu center */
     width: 100%;
-    max-width: 945px; /* biar nggak terlalu lebar di layar besar */
+    max-width: 945px;
+    /* biar nggak terlalu lebar di layar besar */
 }
 
 .colab-embed-colab {
     position: relative;
-    padding-bottom: 56.25%; /* 16:9 */
+    padding-bottom: 56.25%;
+    /* 16:9 */
     height: 0;
     overflow: hidden;
 }
@@ -929,7 +1187,8 @@ html {
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%; /* penuh sesuai wrapper */
+    width: 100%;
+    /* penuh sesuai wrapper */
     height: 100%;
     border-radius: 8px;
 }
@@ -946,17 +1205,22 @@ html {
 /* Tablet (<= 992px) */
 @media (max-width: 992px) {
     .container-3-colab {
-        height: auto; /* jangan paksa tinggi 86vh */
+        height: auto;
+        /* jangan paksa tinggi 86vh */
         flex-direction: column;
     }
+
     .section-left-colab,
     .section-right-colab {
-        display: none; /* sembunyikan kolom kiri & kanan */
+        display: none;
+        /* sembunyikan kolom kiri & kanan */
     }
+
     .scroll-content-colab {
         max-width: 100%;
         height: auto;
-        overflow-y: visible; /* biar scroll pakai body */
+        overflow-y: visible;
+        /* biar scroll pakai body */
     }
 }
 
@@ -966,9 +1230,11 @@ html {
         padding-left: 5px;
         padding-right: 3px;
     }
+
     .colab-info-colab {
         font-size: 12px;
     }
+
     .colab-embed-colab iframe {
         border-radius: 6px;
         padding-right: 3px;
@@ -977,9 +1243,12 @@ html {
 
 /* MERRCH BARU */
 .container-show-merch {
-    padding: 60px 30px; /* jarak atas-bawah dan kiri-kanan */
-    max-width: 1200px; /* batasi lebar maksimal */
-    margin: 0 auto; /* biar di tengah */
+    padding: 60px 30px;
+    /* jarak atas-bawah dan kiri-kanan */
+    max-width: 1200px;
+    /* batasi lebar maksimal */
+    margin: 0 auto;
+    /* biar di tengah */
 }
 
 .section-title-merch {
@@ -988,14 +1257,16 @@ html {
     letter-spacing: 1px;
     font-family: "Jake Bitch Dude", sans-serif;
     text-align: center;
-    margin-bottom: 60px; /* jarak bawah judul */
+    margin-bottom: 60px;
+    /* jarak bawah judul */
 }
 
 /* Grid 4 kolom di desktop, responsif di layar kecil */
 .product-container-merch {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 50px; /* jarak antar card */
+    gap: 50px;
+    /* jarak antar card */
     justify-content: center;
 }
 
@@ -1070,14 +1341,16 @@ html {
 .banner-section {
     position: relative;
     width: 100%;
-    height: 80vh; /* penuh layar */
+    height: 80vh;
+    /* penuh layar */
     overflow: hidden;
 }
 
 .banner-img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* biar penuh tapi proporsional */
+    object-fit: cover;
+    /* biar penuh tapi proporsional */
     object-position: center;
     display: block;
 }
@@ -1085,7 +1358,8 @@ html {
 .banner-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.3); /* lapisan gelap tipis biar teks jelas */
+    background: rgba(0, 0, 0, 0.3);
+    /* lapisan gelap tipis biar teks jelas */
 }
 
 .banner-text {
@@ -1122,8 +1396,10 @@ html {
     content: "";
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.3); /* lapisan gelap */
+    background: rgba(0, 0, 0, 0.3);
+    /* lapisan gelap */
 }
+
 .banner-text {
     position: absolute;
     bottom: 30px;
@@ -1151,9 +1427,11 @@ html {
 
 .gallery-img {
     width: 100%;
-    height: auto; /* biarkan tinggi otomatis */
+    height: auto;
+    /* biarkan tinggi otomatis */
     border-radius: 12px;
-    object-fit: contain; /* biar tidak terpotong */
+    object-fit: contain;
+    /* biar tidak terpotong */
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     transition:
         transform 0.3s ease,
