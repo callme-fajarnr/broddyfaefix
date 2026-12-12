@@ -64,7 +64,7 @@
                         </span>
 
                         @if ($show->link_tiket)
-                            <a href="{{ $show->link_tiket }}" target="_blank" class="ticket-btn">
+                            <a href="{{ \App\Support\Outbound::url('tiket', $show) }}" target="_blank" rel="noopener nofollow" class="ticket-btn">
 
                                 BUY TICKET
 

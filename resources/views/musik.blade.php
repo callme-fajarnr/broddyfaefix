@@ -23,21 +23,21 @@
                     <!-- 🔗 Tombol Link Musik -->
                     <div class="d-flex justify-content-center gap-2">
                         @if(!empty($musik->link_direct))
-                            <a href="{{ $musik->link_direct }}" target="_blank" 
+                            <a href="{{ \App\Support\Outbound::url('direct', $musik) }}" target="_blank" rel="noopener nofollow" 
                             class="btn btn-outline-primary btn-sm d-flex align-items-center gap-1 rounded-pill px-3">
                                 <i class="bi bi-link-45deg"></i> Direct
                             </a>
                         @endif
 
                         @if(!empty($musik->link_spotify))
-                            <a href="{{ $musik->link_spotify }}" target="_blank" 
+                            <a href="{{ \App\Support\Outbound::url('spotify', $musik) }}" target="_blank" rel="noopener nofollow" 
                             class="btn btn-outline-success btn-sm d-flex align-items-center gap-1 rounded-pill px-3">
                                 <i class="bi bi-spotify"></i> Spotify
                             </a>
                         @endif
 
                         @if(!empty($musik->link_itunes))
-                            <a href="{{ $musik->link_itunes }}" target="_blank" 
+                            <a href="{{ \App\Support\Outbound::url('itunes', $musik) }}" target="_blank" rel="noopener nofollow" 
                             class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1 rounded-pill px-3">
                                 <i class="bi bi-apple"></i> iTunes
                             </a>

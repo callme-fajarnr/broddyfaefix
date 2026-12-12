@@ -10,7 +10,7 @@
 
     <div class="panel">
         <table class="table">
-            <thead><tr><th>Pengguna</th><th>Role</th><th>Dibuat</th><th class="end"><span class="sr-only">Aksi</span></th></tr></thead>
+            <thead><tr><th>Pengguna</th><th>Role</th><th>Login terakhir</th><th class="end"><span class="sr-only">Aksi</span></th></tr></thead>
             <tbody>
                 @foreach ($users as $user)
                     <tr wire:key="user-{{ $user->id }}">
@@ -32,7 +32,7 @@
                                 @endforeach
                             </select>
                         </td>
-                        <td data-label="Dibuat" class="nowrap">{{ $user->created_at->locale('id')->translatedFormat('j M Y') }}</td>
+                        <td data-label="Login terakhir" class="nowrap">{{ $user->last_login_at ? $user->last_login_at->locale('id')->diffForHumans() : 'Belum pernah' }}</td>
                         <td class="end">
                             <div class="actions">
                                 <button type="button" class="icon-btn" wire:click="startReset({{ $user->id }})"

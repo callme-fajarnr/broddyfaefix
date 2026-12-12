@@ -66,7 +66,7 @@
         @if ($merch->sold)
             <span class="pd-button is-sold">Sold out</span>
         @elseif ($merch->link_shopee)
-            <a class="pd-button" href="{{ $merch->link_shopee }}" target="_blank" rel="noopener">Beli di Shopee</a>
+            <a class="pd-button" href="{{ \App\Support\Outbound::url('shopee', $merch) }}" target="_blank" rel="noopener nofollow">Beli di Shopee</a>
         @endif
     </div>
     </aside>

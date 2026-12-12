@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Inspiring;
 use App\Models\User;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Facades\Validator;
 
 Artisan::command('inspire', function () {
@@ -57,3 +58,6 @@ Artisan::command('admin:create', function () {
     User::forceCreate($data + ['role' => User::SUPERADMIN]);
     $this->info('Akun super admin dibuat.');
 })->purpose('Buat akun super admin baru');
+
+// Hapus statistik lama setiap hari (butuh cron `php artisan schedule:run` di hosting)
+Schedule::command('stats:prune')->daily();

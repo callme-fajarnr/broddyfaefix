@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Auth;
 
+use App\Models\ActivityLog;
 use Illuminate\Support\Facades\RateLimiter;
 
 use Illuminate\Support\Str;
@@ -32,12 +33,14 @@ class Login extends Component
         if (Auth::attempt(['email' => $this->email, 'password' => $this->password], $this->remember)) {
             RateLimiter::clear($key);
             session()->regenerate();
+            Auth::user()->forceFill(['last_login_at' => now()])->saveQuietly();
 
             // arahkan ke dashboard
             return redirect()->route('admin.dashboard');
         }
 
         RateLimiter::hit($key, 60);
+        ActivityLog::create(['action' => 'login_failed', 'subject' => 'Akun', 'label' => mb_substr((string) $this->email, 0, 255)]);
         $this->addError('email', 'Email atau password salah.');
     }
 

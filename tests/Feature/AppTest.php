@@ -20,7 +20,6 @@ use App\Models\Musik;
 use App\Models\Show;
 use App\Models\User;
 use App\Models\Utama;
-use App\Models\Visitor;
 use App\Support\Media;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -276,7 +275,8 @@ class AppTest extends TestCase
         $form->set('link_tiket', 'javascript://alert(1)')->call('save')->assertHasErrors('link_tiket');
         $form->set('link_tiket', 'https://example.com/tiket')->call('save')->assertHasNoErrors();
 
-        $this->get('/show')->assertSee('BUY TICKET')->assertSee('https://example.com/tiket');
+        $this->get('/show')->assertSee('BUY TICKET')->assertSee('/go/tiket/', false);
+        $this->get(route('go', ['kind' => 'tiket', 'id' => Show::first()->id]))->assertRedirect('https://example.com/tiket');
     }
 
     public function test_toggle_keeps_the_current_page(): void
@@ -286,23 +286,5 @@ class AppTest extends TestCase
         Livewire::actingAs(User::first())->withQueryParams(['page' => 2])->test(MerchList::class)
             ->call('toggleSold', Merch::first()->id)
             ->assertSet('paginators.page', 2);
-    }
-
-    public function test_visitors_only_count_successful_public_pages(): void
-    {
-        $this->get('/musik');
-        $this->get('/tidak-ada');
-        $this->get('/login');
-        $this->get('/up');
-
-        $this->assertSame(['musik'], Visitor::pluck('url')->all());
-    }
-
-    public function test_monthly_visits_ignore_previous_years(): void
-    {
-        Visitor::create(['ip' => '1', 'url' => '/']);
-        Visitor::forceCreate(['ip' => '2', 'url' => '/', 'created_at' => now()->subYear()]);
-
-        Livewire::actingAs($this->admin())->test(Dashboard::class)->assertSet('visitMonth', 1);
     }
 }

@@ -82,3 +82,10 @@ MAMP membuka app di `/broddyfaelite/public/`. Jangan tulis alamat berawalan `/` 
 
 ## Foto bebas 2-8 (2026-12-12)
 Souvenir dan Collab memakai `HasPhotoSlots` (trait) + `<x-admin.photos>`: foto bisa ditambah/dihapus/digeser, minimal 2, maksimal 8 (`Media::MIN_PHOTOS`/`MAX_PHOTOS`). Kolom `image1..image8` diisi berurutan lewat `photoColumns()`; `slots` dan `original` bersifat Locked. Collab: banner terpisah + galeri 2-8; Souvenir: size chart terpisah.
+
+## Statistik, klik, dan log aktivitas (2026-12-12)
+- `visitors`: baris baru berisi `page` (dinormalkan lewat `TrackVisitor::PAGES`), `item_id`, `source`, `device`, `visitor_hash`; `ip` TIDAK diisi (hash HMAC IP+browser). Bot, admin yang login, prefetch, dan `TRACK_IGNORE_IPS` tidak dicatat. Selalu pakai `Visitor::tracked()` saat menghitung.
+- `clicks`: semua tautan keluar publik memakai `Outbound::url(kind, model)` -> `/go/{kind}/{id}` (tujuan diambil dari DB, hanya http/https). Tambah jenis baru di `Outbound::KINDS`.
+- `activity_logs`: trait `LogsActivity` pada model konten dan User (hanya bila admin login). Login gagal dicatat di `Login`. `users.last_login_at`.
+- Dashboard: `Admin\Dashboard` (rentang 7/30/90 lewat `?rentang=`), halaman `Admin\Activity` (superadmin). `php artisan stats:prune` (terjadwal harian; di hosting butuh cron `schedule:run`); retensi `STATS_KEEP_DAYS`.
+

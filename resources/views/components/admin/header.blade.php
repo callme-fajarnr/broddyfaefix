@@ -10,5 +10,7 @@
             <p>{{ $subtitle }}</p>
         @endif
     </div>
-    {{ $slot }}
+    @if (! $slot->isEmpty())
+        <div class="page-actions">{{ $slot }}</div>
+    @endif
 </div>

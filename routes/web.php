@@ -15,9 +15,11 @@ use App\Livewire\CollabDetail;
 
 // ====== AUTH (User) ======
 use App\Livewire\Auth\Login;
+use App\Http\Controllers\OutboundController;
 use App\Livewire\Auth\ForgotPassword;
 use App\Livewire\Auth\ResetPassword;
 use App\Livewire\Admin\ChangePassword;
+use App\Livewire\Admin\Activity;
 
 // ====== ADMIN ======
 use App\Livewire\Admin\Dashboard;
@@ -42,6 +44,9 @@ Route::get('/musik', Musik::class)->name('musik');
 Route::get('/film', Film::class)->name('film');
 Route::get('/souvenir', Merch::class)->name('merch');
 Route::get('/souvenir/{id}', MerchDetail::class)->name('merch.detail');
+// Tautan keluar yang dicatat kliknya (tujuannya diambil dari database)
+Route::get('/go/{kind}/{id}', OutboundController::class)->name('go')->middleware('throttle:120,1');
+
 // alamat lama sebelum namanya menjadi "Souvenir"
 foreach (['merch', 'sofenir', 'suvenir'] as $old) {
     Route::get("/$old/{rest?}", fn (string $rest = '') => redirect(rtrim(url('souvenir/' . $rest), '/'), 301))
@@ -68,6 +73,9 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
 
     // Ganti password sendiri (semua role)
     Route::get('/password', ChangePassword::class)->name('admin.password');
+
+    // Jejak aktivitas admin (hanya super admin)
+    Route::get('/aktivitas', Activity::class)->name('admin.aktivitas')->middleware('can:manage-users');
 
     // Manajemen Akun Admin
     Route::get('/auth', AdminAuthIndex::class)->name('admin.auth.index')

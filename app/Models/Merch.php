@@ -2,13 +2,18 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Merch extends Model
 {
-    use HasFactory, HasUuids;
+    use HasFactory, HasUuids, LogsActivity;
+
+    public const ACTIVITY_SUBJECT = 'Souvenir';
+
+    public const ACTIVITY_LABEL = 'nama';
 
     /** Kolom foto produk, berurutan. */
     public const PHOTOS = ['image1', 'image2', 'image3', 'image4', 'image5', 'image6', 'image7', 'image8'];

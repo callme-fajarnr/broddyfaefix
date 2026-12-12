@@ -41,22 +41,22 @@
                 </p> --}}
                 <p>
                     @if(!empty($info->instagram))
-                        <a href="{{ $info->instagram }}" target="_blank"><strong>Instagram</strong></a>
+                        <a href="{{ \App\Support\Outbound::url('info-instagram', $info) }}" target="_blank" rel="noopener nofollow"><strong>Instagram</strong></a>
                     @endif
 
                     @if(!empty($info->spotify))
                         @if(!empty($info->instagram)) / @endif
-                        <a href="{{ $info->spotify }}" target="_blank"><strong>Spotify</strong></a>
+                        <a href="{{ \App\Support\Outbound::url('info-spotify', $info) }}" target="_blank" rel="noopener nofollow"><strong>Spotify</strong></a>
                     @endif
 
                     @if(!empty($info->itunes))
                         @if(!empty($info->instagram) || !empty($info->spotify)) / @endif
-                        <a href="{{ $info->itunes }}" target="_blank"><strong>iTunes</strong></a>
+                        <a href="{{ \App\Support\Outbound::url('info-itunes', $info) }}" target="_blank" rel="noopener nofollow"><strong>iTunes</strong></a>
                     @endif
 
                     @if(!empty($info->youtube))
                         @if(!empty($info->instagram) || !empty($info->spotify) || !empty($info->itunes)) / @endif
-                        <a href="{{ $info->youtube }}" target="_blank"><strong>Youtube</strong></a>
+                        <a href="{{ \App\Support\Outbound::url('info-youtube', $info) }}" target="_blank" rel="noopener nofollow"><strong>Youtube</strong></a>
                     @endif
                 </p>
 

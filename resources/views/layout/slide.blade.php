@@ -20,7 +20,10 @@
     ];
 
     if (auth()->user()->can('manage-users')) {
-        $menus['Pengaturan'] = [['admin.auth.index', 'admin.auth.*', 'Akun', 'bi-shield-lock']];
+        $menus['Pengaturan'] = [
+            ['admin.auth.index', 'admin.auth.*', 'Akun', 'bi-shield-lock'],
+            ['admin.aktivitas', 'admin.aktivitas', 'Aktivitas', 'bi-clock-history'],
+        ];
     }
 @endphp
 
