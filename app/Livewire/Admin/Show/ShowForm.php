@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Admin\Show;
 
+use Livewire\Attributes\Locked;
+
 use App\Models\Show;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
@@ -15,8 +17,10 @@ class ShowForm extends Component
     public $tanggal = '';
     public $tempat = '';
     public $tiket = false; // boolean
+    public $link_tiket = '';
     public $deskripsi = '';
 
+    #[Locked]
     public $mode = 'create';
 
     public function mount($show = null)
@@ -28,6 +32,7 @@ class ShowForm extends Component
             $this->tempat       = $show->tempat;
             $this->deskripsi    = $show->deskripsi;
             $this->tiket        = (bool) $show->tiket;
+            $this->link_tiket   = $show->link_tiket;
             $this->mode         = 'edit';
         } else {
             // Mode Create
@@ -45,6 +50,7 @@ class ShowForm extends Component
             'tempat'     => 'required|string|max:255',
             'deskripsi'  => 'required|string|max:1000',
             'tiket'      => 'boolean',
+            'link_tiket' => 'nullable|url:http,https|max:255',
         ];
         $this->validate($rules);
 
@@ -64,6 +70,7 @@ class ShowForm extends Component
                 'tanggal'    => $this->tanggal,
                 'tempat'     => $this->tempat,
                 'tiket'      => (bool) $this->tiket,
+                'link_tiket' => $this->link_tiket ?: null,
                 'deskripsi'  => $this->deskripsi,
             ]);
 
@@ -82,6 +89,7 @@ class ShowForm extends Component
                 'tanggal'    => $this->tanggal,
                 'tempat'     => $this->tempat,
                 'tiket'      => (bool) $this->tiket,
+                'link_tiket' => $this->link_tiket ?: null,
                 'deskripsi'  => $this->deskripsi,
             ];
             $this->show->update($data);
@@ -99,6 +107,7 @@ class ShowForm extends Component
         $this->tanggal    = now()->format('Y-m-d');
         $this->tempat     = '';
         $this->tiket      = false;
+        $this->link_tiket = '';
         $this->deskripsi  = '';
     }
 

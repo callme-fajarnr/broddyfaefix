@@ -1,172 +1,110 @@
-<main class="app-main">
+<div class="page">
+    <x-admin.header title="Dashboard" :subtitle="now()->locale('id')->translatedFormat('l, j F Y')" />
 
-  <div class="app-content">
-    <div class="container-fluid">
-
-      <!-- ===== BOX STATISTIK ===== -->
-      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 mt-3">
-
-        <!-- Musik -->
-        <div class="col">
-          <div class="small-box text-bg-primary">
-            <div class="inner">
-              <h3>{{ $totalmusik }}</h3>
-              <p>Musik</p>
-            </div>
-            <div class="small-box-icon">
-              <i class="bi bi-music-note-beamed"></i>
-            </div>
-          </div>
+    <div class="panel stats">
+        <div class="stat">
+            <span>Kunjungan hari ini</span>
+            <b class="num">{{ number_format($visitToday, 0, ',', '.') }}</b>
+            <small>Kemarin {{ number_format($visitYesterday, 0, ',', '.') }}</small>
         </div>
-
-        <!-- Film -->
-        <div class="col">
-          <div class="small-box text-bg-success">
-            <div class="inner">
-              <h3>{{ $totalfilm }}</h3>
-              <p>Film</p>
-            </div>
-            <div class="small-box-icon">
-              <i class="bi bi-film"></i>
-            </div>
-          </div>
+        <div class="stat">
+            <span>Kunjungan bulan ini</span>
+            <b class="num">{{ number_format($visitMonth, 0, ',', '.') }}</b>
+            <small>{{ now()->locale('id')->translatedFormat('F Y') }}</small>
         </div>
-
-        <!-- Collab -->
-        <div class="col">
-          <div class="small-box text-bg-warning">
-            <div class="inner">
-              <h3>{{ $totalcollab }}</h3>
-              <p>Collab</p>
-            </div>
-            <div class="small-box-icon">
-              <i class="bi bi-people-fill"></i>
-            </div>
-          </div>
+        <div class="stat">
+            <span>Show mendatang</span>
+            <b class="num">{{ $upcomingCount }}</b>
+            <small>Mulai hari ini</small>
         </div>
-
-        <!-- Merch -->
-        <div class="col">
-          <div class="small-box text-bg-danger">
-            <div class="inner">
-              <h3>{{ $totalmerch }}</h3>
-              <p>Merch</p>
-            </div>
-            <div class="small-box-icon">
-              <i class="bi bi-bag-fill"></i>
-            </div>
-          </div>
+        <div class="stat">
+            <span>Total konten</span>
+            <b class="num">{{ collect($contents)->sum(3) }}</b>
+            <small>Dari {{ count($contents) }} bagian</small>
         </div>
-
-        <!-- Show -->
-        <div class="col">
-          <div class="small-box text-bg-info">
-            <div class="inner">
-              <h3>{{ $totalshow }}</h3>
-              <p>Show</p>
-            </div>
-            <div class="small-box-icon">
-              <i class="bi bi-mic-fill"></i>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-
-      <!-- ===== GRAFIK ===== -->
-      <div class="row mt-4">
-        <div class="col-lg-12">
-
-          <div class="card">
-            <div class="card-header">
-              <h3 class="card-title">Statistik Konten</h3>
-            </div>
-
-            <div class="card-body">
-
-              <div
-                wire:ignore
-                id="revenue-chart"
-                data-musik="{{ $totalmusik }}"
-                data-film="{{ $totalfilm }}"
-                data-collab="{{ $totalcollab }}"
-                data-merch="{{ $totalmerch }}"
-                data-show="{{ $totalshow }}">
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- ===== GRAFIK KUNJUNGAN DARI PUBLICNYA===== -->
-      <div class="row mt-4">
-        <div class="col-lg-12">
-
-          <div class="card">
-           <div class="card-header">
-             <h3 class="card-title">Statistik Kunjungan</h3>
-           </div>
-
-           <div class="card-body">
-
-             <div
-              wire:ignore
-              id="visitor-chart"
-              data-today="{{ $visitToday }}"
-              data-month="{{ $visitMonth }}">
-              </div>
-
-           </div>
-         </div>
-
-        </div>
-      </div>
-
     </div>
-  </div>
 
-</main>
-<script>
-function loadVisitorChart() {
+    <div class="dash">
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Kunjungan {{ $days->count() }} hari terakhir</h2>
+                <span class="muted num">{{ number_format($days->sum('total'), 0, ',', '.') }} total</span>
+            </div>
+            <div class="chart">
+                <div class="plot">
+                    @foreach ([100, 50] as $line)
+                        <div class="gridline" style="bottom: {{ $line }}%"><span class="num">{{ $ceiling * $line / 100 }}</span></div>
+                    @endforeach
 
-    const visitorEl = document.querySelector("#visitor-chart");
+                    @foreach ($days as $day)
+                        @php($height = round($day['total'] / $ceiling * 100, 2))
+                        <div class="bar" tabindex="0" style="--h: {{ $height }}%"
+                            aria-label="{{ $day['date']->locale('id')->translatedFormat('j F') }}: {{ $day['total'] }} kunjungan">
+                            <i style="height: {{ $height }}%"></i>
+                            <span class="tip">{{ $day['date']->locale('id')->translatedFormat('j M') }} · {{ $day['total'] }}</span>
+                        </div>
+                    @endforeach
+                </div>
+                <div class="axis" aria-hidden="true">
+                    @foreach ($days as $day)
+                        <span>{{ $day['date']->format('j') }}</span>
+                    @endforeach
+                </div>
+            </div>
+        </section>
 
-    if (!visitorEl || typeof ApexCharts === "undefined") return;
+        <section class="panel">
+            <div class="panel-head"><h2>Konten</h2></div>
+            <ul class="rows">
+                @foreach ($contents as [$key, $label, $icon, $total])
+                    <li>
+                        <a class="grow" href="{{ route("admin.$key.index") }}" wire:navigate>
+                            <i class="bi {{ $icon }} muted" aria-hidden="true"></i> {{ $label }}
+                        </a>
+                        <strong class="num">{{ $total }}</strong>
+                        <a class="icon-btn" href="{{ route("admin.$key.create") }}" wire:navigate title="Tambah {{ $label }}" aria-label="Tambah {{ $label }}">
+                            <i class="bi bi-plus-lg"></i>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+        </section>
+    </div>
 
-    const today = parseInt(visitorEl.dataset.today) || 0;
-    const month = parseInt(visitorEl.dataset.month) || 0;
+    <div class="dash">
+        <section class="panel">
+            <div class="panel-head">
+                <h2>Show terdekat</h2>
+                <a href="{{ route('admin.show.index') }}" wire:navigate>Semua show</a>
+            </div>
+            <ul class="rows">
+                @forelse ($upcoming as $show)
+                    @php($date = \Carbon\Carbon::parse($show->tanggal))
+                    <li>
+                        <div class="date"><b>{{ $date->format('d') }}</b><small>{{ $date->locale('id')->translatedFormat('M') }}</small></div>
+                        <div class="grow item">
+                            <div><strong>{{ $show->name_acara }}</strong><span>{{ $show->tempat }}</span></div>
+                        </div>
+                        <span class="tag">{{ $show->tiket ? 'Tiket tersedia' : 'Habis' }}</span>
+                    </li>
+                @empty
+                    <li class="muted">Belum ada jadwal show mendatang.</li>
+                @endforelse
+            </ul>
+        </section>
 
-    const options = {
-        chart: {
-            type: "bar",
-            height: 320,
-        },
-        series: [{
-            name: "Visitors",
-            data: [today, month]
-        }],
-        xaxis: {
-            categories: ["Today", "This Month"]
-        },
-        colors: ["#0d6efd"],
-        dataLabels: {
-            enabled: true
-        },
-        plotOptions: {
-            bar: {
-                borderRadius: 6,
-                columnWidth: "40%"
-            }
-        }
-    };
-
-    const chart = new ApexCharts(visitorEl, options);
-    chart.render();
-}
-
-/* saat Livewire render ulang */
-document.addEventListener("livewire:navigated", loadVisitorChart);
-</script>
+        <section class="panel">
+            <div class="panel-head"><h2>Halaman terpopuler</h2><span class="muted">30 hari</span></div>
+            <ul class="rows">
+                @forelse ($topPages as $page)
+                    <li>
+                        <span class="grow">/{{ ltrim($page->url, '/') }}</span>
+                        <strong class="num">{{ number_format($page->total, 0, ',', '.') }}</strong>
+                    </li>
+                @empty
+                    <li class="muted">Belum ada data kunjungan.</li>
+                @endforelse
+            </ul>
+        </section>
+    </div>
+</div>

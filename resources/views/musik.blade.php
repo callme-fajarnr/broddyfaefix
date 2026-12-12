@@ -1,12 +1,12 @@
-<div class="container-show-merch py-5">
-    <h2 class="section-title-merch text-center mb-5" style="font-family: 'Jake Bitch Dude', sans-serif; font-size:20px">Releases</h2>
+<div class="container-show-merch py-5 page-fill">
+    <h2 class="section-title-merch page-head text-center mb-5" style="font-family: 'Jake Bitch Dude', sans-serif; font-size:20px">Releases</h2>
 
     <div class="product-container-merch">
         @forelse ($musiks as $musik)
             <div class="product-item-merch card border-0 shadow-sm">
                 <div class="position-relative">
-                    <img 
-                        src="{{ asset('storage/img/' . $musik->cover) }}" 
+                    <img loading="lazy" decoding="async" 
+                        src="{{ \App\Support\Media::url($musik->cover) }}" 
                         alt="{{ $musik->judul }}" 
                         class="d-block w-100 rounded-top"
                         style="height: 250px; object-fit: cover;">
@@ -52,4 +52,5 @@
             </div>
         @endforelse
     </div>
-</div>
+
+    {{ $musiks->links('vendor.pagination.public') }}</div>

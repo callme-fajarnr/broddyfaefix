@@ -3,7 +3,7 @@
   
     <div class="scroll-content-film">
       <div class="section-center-film">
-        <h2 class="section-title" style="font-family: 'Jake Bitch Dude', sans-serif; font-size:20px">Film</h2>
+        <h2 class="section-title page-head" style="font-family: 'Jake Bitch Dude', sans-serif; font-size:20px">Film</h2>
 
         @forelse ($films as $film)
         @php
@@ -22,7 +22,7 @@
         @endphp
         <div class="video-wrapper-film mb-4">
           <div class="video-embed-film">
-            <iframe 
+            <iframe loading="lazy" 
               width="100%"
               height="400"
               src="{{ $youtubeLink }}"
@@ -40,7 +40,8 @@
       @empty
         <p class="text-center text-muted mt-4">Belum ada film yang ditambahkan.</p>
       @endforelse
-  
+
+      {{ $films->links('vendor.pagination.public') }}  
       </div>
     </div>
   

@@ -3,7 +3,7 @@
     {{-- 🔹 Banner dengan overlay & teks elegan --}}
     <section class="banner-section position-relative">
         <img 
-            src="{{ asset('storage/img/' . $collab->banner) }}" 
+            src="{{ \App\Support\Media::url($collab->banner) }}" 
             alt="{{ $collab->judul }}" 
             class="banner-img">
 
@@ -29,16 +29,13 @@
         </div>
 
          <div class="collab-gallery container d-flex flex-column align-items-center gap-4 mt-5">
-             @foreach (range(1, 3) as $i)
-                 @php $imageField = 'image' . $i; @endphp
-                 @if (!empty($collab->$imageField))
-                     <div class="gallery-item">
-                         <img 
-                             src="{{ asset('storage/img/' . $collab->$imageField) }}" 
-                             alt="Collab Image {{ $i }}" 
-                             class="gallery-img">
-                     </div>
-                 @endif
+             @foreach ($collab->photos() as $i => $photo)
+                 <div class="gallery-item">
+                     <img loading="lazy" decoding="async" 
+                         src="{{ \App\Support\Media::url($photo) }}" 
+                         alt="Collab Image {{ $i + 1 }}" 
+                         class="gallery-img">
+                 </div>
              @endforeach
          </div>
     </section>

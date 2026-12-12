@@ -1,147 +1,46 @@
-<main class="app-main">
-    <!--begin::App Content Header-->
-    <div class="app-content-header">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-sm-6">
-                    <h3 class="mb-0">
-                        {{ $mode === 'create' ? 'Tambah Data Merch' : 'Edit Data Merch' }}
-                    </h3>
+<div class="page page-narrow">
+    <x-admin.header :title="$mode === 'create' ? 'Tambah souvenir' : 'Ubah souvenir'" :back="route('admin.merch.index')" />
+
+    <form class="panel" wire:submit.prevent="save">
+        <div class="panel-body">
+            <div class="fields">
+                <x-admin.photos class="full" :slots="$slots" :uploads="$uploads" :max="\App\Support\Media::MAX_PHOTOS" :min="\App\Support\Media::MIN_PHOTOS" />
+
+                <x-admin.field label="Nama produk" for="nama">
+                    <input wire:model="nama" type="text" id="nama" class="input" required aria-invalid="{{ $errors->has('nama') ? 'true' : 'false' }}">
+                </x-admin.field>
+                <x-admin.field label="Rilisan" for="rilisan">
+                    <input wire:model="rilisan" type="text" id="rilisan" class="input" required aria-invalid="{{ $errors->has('rilisan') ? 'true' : 'false' }}">
+                </x-admin.field>
+                <x-admin.field label="Harga (Rp)" for="harga" hint="Opsional. Angka saja, mis. 150000.">
+                    <input wire:model="harga" type="number" id="harga" class="input" min="0" step="1" aria-invalid="{{ $errors->has('harga') ? 'true' : 'false' }}">
+                </x-admin.field>
+                <x-admin.field label="Ukuran tersedia" for="ukuran" hint="Opsional. Pisahkan dengan koma, mis. S, M, L, XL.">
+                    <input wire:model="ukuran" type="text" id="ukuran" class="input" aria-invalid="{{ $errors->has('ukuran') ? 'true' : 'false' }}">
+                </x-admin.field>
+                <x-admin.field label="Deskripsi" for="deskripsi" class="full" hint="Tampil di sisi kiri halaman detail.">
+                    <textarea wire:model="deskripsi" id="deskripsi" class="input" rows="6" aria-invalid="{{ $errors->has('deskripsi') ? 'true' : 'false' }}"></textarea>
+                </x-admin.field>
+
+                <div class="full" style="max-width: 260px">
+                    <x-admin.image name="size_chart" label="Gambar size chart" hint="Opsional. Tampil di sisi kanan halaman detail."
+                        :file="$size_chart" :existing="$removeSizeChart ? null : $existingSizeChart" />
+                    @if ($size_chart || (! $removeSizeChart && $existingSizeChart))
+                        <button type="button" class="link-danger" wire:click="dropSizeChart">Hapus size chart</button>
+                    @endif
                 </div>
-                <div class="col-sm-6">
-                    @php
-                        $breadcrumbs = [
-                            ['name' => 'Beranda', 'url' => route('admin.dashboard')],
-                            ['name' => $mode === 'create' ? 'Tambah Data Merch' : 'Edit Data Merch']
-                        ];
-                    @endphp
-                    <x-breadcrumb :items="$breadcrumbs" class="float-sm-end" />
+
+                <x-admin.field label="Link Shopee" for="link_shopee" class="full">
+                    <input wire:model="link_shopee" type="url" id="link_shopee" class="input" placeholder="https://shopee.co.id/..." aria-invalid="{{ $errors->has('link_shopee') ? 'true' : 'false' }}">
+                </x-admin.field>
+                <div class="field full">
+                    <label class="switch">
+                        <input type="checkbox" role="switch" wire:model.live="sold">
+                        <span>{{ $sold ? 'Sold out' : 'Masih tersedia' }}</span>
+                    </label>
                 </div>
             </div>
         </div>
-    </div>
-    <!--end::App Content Header-->
-
-    <!--begin::App Content-->
-    <div class="app-content">
-        <div class="container-fluid">
-            <div class="card shadow-sm">
-                <form wire:submit.prevent="save" enctype="multipart/form-data">
-                    <div class="card-body">
-
-                        <!-- Upload Gambar 1 -->
-                    <div class="mb-4 row align-items-center">
-                        <div class="col-md-4">
-                            <label for="image1" class="form-label">Upload Gambar 1</label>
-                            <input wire:model="image1" type="file" class="form-control" id="image1" accept="image/*">
-                            @error('image1') 
-                                <small class="text-danger">{{ $message }}</small> 
-                            @enderror
-                        </div>
-                        <div class="col-md-4 d-flex justify-content-start align-items-center">
-                            @if ($image1)
-                                <img src="{{ $image1->temporaryUrl() }}" 
-                                    alt="Preview Baru 1" 
-                                    class="img-thumbnail border rounded p-1 bg-light"
-                                    style="max-width: 200px; max-height: 200px; object-fit: cover;">
-                            @elseif ($existingImage1)
-                                <img src="{{ asset('storage/img/' . $existingImage1) }}" 
-                                    alt="Preview Lama 1" 
-                                    class="img-thumbnail border rounded p-1 bg-light"
-                                    style="max-width: 200px; max-height: 200px; object-fit: cover;">
-                            @else
-                                <span class="text-muted fst-italic">Belum ada gambar dipilih</span>
-                            @endif
-                        </div>
-                    </div>
-
-                    <!-- Upload Gambar 2 -->
-                    <div class="mb-4 row align-items-center">
-                        <div class="col-md-4">
-                            <label for="image2" class="form-label">Upload Gambar 2</label>
-                            <input wire:model="image2" type="file" class="form-control" id="image2" accept="image/*">
-                            @error('image2') 
-                                <small class="text-danger">{{ $message }}</small> 
-                            @enderror
-                        </div>
-                        <div class="col-md-4 d-flex justify-content-start align-items-center">
-                            @if ($image2)
-                                <img src="{{ $image2->temporaryUrl() }}" 
-                                    alt="Preview Baru 2" 
-                                    class="img-thumbnail border rounded p-1 bg-light"
-                                    style="max-width: 200px; max-height: 200px; object-fit: cover;">
-                            @elseif ($existingImage2)
-                                <img src="{{ asset('storage/img/' . $existingImage2) }}" 
-                                    alt="Preview Lama 2" 
-                                    class="img-thumbnail border rounded p-1 bg-light"
-                                    style="max-width: 200px; max-height: 200px; object-fit: cover;">
-                            @else
-                                <span class="text-muted fst-italic">Belum ada gambar dipilih</span>
-                            @endif
-                        </div>
-                    </div>
-
-                    <!-- Nama -->
-                    <div class="mb-3">
-                        <label for="nama" class="form-label">Nama</label>
-                        <input wire:model.defer="nama"
-                            type="text"
-                            id="nama"
-                            class="form-control"
-                            placeholder="Masukkan nama merch...">
-                        @error('nama') <small class="text-danger">{{ $message }}</small> @enderror
-                    </div>
-
-                    <!-- Rilisan -->
-                    <div class="mb-3">
-                        <label for="rilisan" class="form-label">Rilisan</label>
-                        <input wire:model.defer="rilisan"
-                            type="text"
-                            id="rilisan"
-                            class="form-control"
-                            placeholder="Masukkan rilisan merch...">
-                        @error('rilisan') <small class="text-danger">{{ $message }}</small> @enderror
-                    </div>
-
-                    <!-- ✅ Link Shopee -->
-                    <div class="mb-3">
-                        <label for="link_shopee" class="form-label">Link Shopee</label>
-                        <input wire:model.defer="link_shopee"
-                            type="url"
-                            id="link_shopee"
-                            class="form-control"
-                            placeholder="https://shopee.co.id/...">
-                        @error('link_shopee') <small class="text-danger">{{ $message }}</small> @enderror
-                    </div>
-
-                    <!-- Sold / Available -->
-                    <div class="mb-3">
-                        <label class="form-label d-block">Status</label>
-                        <div class="form-check form-switch">
-                            <input wire:model="sold"
-                                class="form-check-input"
-                                type="checkbox"
-                                role="switch"
-                                id="sold">
-                            <label class="form-check-label" for="sold">
-                                {{ $sold ? 'Sold' : 'Available' }}
-                            </label>
-                        </div>
-                        @error('sold') <small class="text-danger">{{ $message }}</small> @enderror
-                    </div>
-                    
-                    <!-- Footer -->
-                    <div class="card-footer text-end">
-                        <a href="{{ route('admin.merch.index') }}" class="btn btn-secondary me-2">
-                            <i class="bi bi-arrow-left"></i> Batal
-                        </a>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-save"></i> Simpan
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-    <!--end::App Content-->
-</main>
+        <x-admin.form-actions :cancel="route('admin.merch.index')" uploads="uploads,size_chart" />
+    </form>
+</div>

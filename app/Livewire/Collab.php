@@ -7,18 +7,14 @@ use App\Models\Collab as CollabModel;
 
 class Collab extends Component
 {
-    public $collab;
-
-    public function mount()
-    {
-        // Ambil data pertama dari tabel infos
-        $this->collab = CollabModel::latest()->get();
-    }
-
     public function render()
     {
-        // return view('livewire.collab');
-        return view('collab',  ['collabs' => $this->collab]) // pakai Blade biasa
+        $collabs = CollabModel::latest()->latest('id')->paginate(8);
+
+        // halaman di luar jangkauan (mis. ?page=999)
+        abort_if($collabs->currentPage() > $collabs->lastPage(), 404);
+
+        return view('collab',  ['collabs' => $collabs]) // pakai Blade biasa
             ->layout('layout.app', [
                 'title' => 'Collab',
                 'active' => 'Colllab', // <-- set active di sini

@@ -5,6 +5,9 @@ use Symfony\Component\Console\Input\ArgvInput;
 
 define('LARAVEL_START', microtime(true));
 
+// Hindari peringatan "Allocation of JIT memory failed" di MAMP/macOS.
+@ini_set('pcre.jit', '0');
+
 // Register the Composer autoloader...
 require __DIR__.'/vendor/autoload.php';
 

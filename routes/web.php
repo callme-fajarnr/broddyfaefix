@@ -1,21 +1,5 @@
 <?php
 
-use App\Models\Visitor;
-
-function trackVisitor()
-{
-    if (
-        !str_contains(request()->path(), 'livewire') &&
-        !str_contains(request()->path(), 'admin')
-    ) {
-
-        Visitor::create([
-            'ip' => request()->ip(),
-            'url' => request()->path(),
-        ]);
-    }
-}
-
 use Illuminate\Support\Facades\Route;
 
 // ====== FRONTEND ======
@@ -24,13 +8,16 @@ use App\Livewire\Info;
 use App\Livewire\Film;
 use App\Livewire\Show;
 use App\Livewire\Merch;
+use App\Livewire\MerchDetail;
 use App\Livewire\Musik;
 use App\Livewire\Collab;
 use App\Livewire\CollabDetail;
 
 // ====== AUTH (User) ======
 use App\Livewire\Auth\Login;
-use App\Livewire\Auth\Register;
+use App\Livewire\Auth\ForgotPassword;
+use App\Livewire\Auth\ResetPassword;
+use App\Livewire\Admin\ChangePassword;
 
 // ====== ADMIN ======
 use App\Livewire\Admin\Dashboard;
@@ -47,22 +34,28 @@ use App\Livewire\Admin\Utama\{UtamaList, UtamaForm, UtamaEdit};
 // ==============================================
 // ============== PUBLIC ROUTES =================
 // ==============================================
-// Route::get('/', Home::class)->name('home')->middleware('track.visitor');
 Route::get('/', Home::class)->name('home');
 Route::get('/info', Info::class)->name('info');
 Route::get('/collab', Collab::class)->name('collab');
 Route::get('/collab/{id}', CollabDetail::class)->name('collab.detail');
 Route::get('/musik', Musik::class)->name('musik');
 Route::get('/film', Film::class)->name('film');
-Route::get('/merch', Merch::class)->name('merch');
+Route::get('/souvenir', Merch::class)->name('merch');
+Route::get('/souvenir/{id}', MerchDetail::class)->name('merch.detail');
+// alamat lama sebelum namanya menjadi "Souvenir"
+foreach (['merch', 'sofenir', 'suvenir'] as $old) {
+    Route::get("/$old/{rest?}", fn (string $rest = '') => redirect(rtrim(url('souvenir/' . $rest), '/'), 301))
+        ->where('rest', '.*');
+}
 Route::get('/show', Show::class)->name('show');
 
 // ==============================================
-// ============== AUTH (LOGIN/REGISTER) ==========
+// ============== AUTH (LOGIN) ====================
 // ==============================================
 Route::middleware('guest')->group(function () {
     Route::get('/login', Login::class)->name('login');
-    Route::get('/register', Register::class)->name('register');
+    Route::get('/lupa-password', ForgotPassword::class)->name('password.request');
+    Route::get('/reset-password/{token}', ResetPassword::class)->name('password.reset');
 });
 
 // ==============================================
@@ -73,8 +66,12 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
     // Dashboard
     Route::get('/dashboard', Dashboard::class)->name('admin.dashboard');
 
+    // Ganti password sendiri (semua role)
+    Route::get('/password', ChangePassword::class)->name('admin.password');
+
     // Manajemen Akun Admin
-    Route::get('/auth', AdminAuthIndex::class)->name('admin.auth.index');
+    Route::get('/auth', AdminAuthIndex::class)->name('admin.auth.index')
+        ->middleware('can:manage-users');
 
     // ========== Info ==========
     Route::get('/info', InfoList::class)->name('admin.info.index');
@@ -92,9 +89,9 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
     Route::get('/musik/{musik}/edit', MusikEdit::class)->name('admin.musik.edit');
 
     // ========== Merch ==========
-    Route::get('/merch', MerchList::class)->name('admin.merch.index');
-    Route::get('/merch/create', MerchForm::class)->name('admin.merch.create');
-    Route::get('/merch/{merch}/edit', MerchEdit::class)->name('admin.merch.edit');
+    Route::get('/souvenir', MerchList::class)->name('admin.merch.index');
+    Route::get('/souvenir/create', MerchForm::class)->name('admin.merch.create');
+    Route::get('/souvenir/{merch}/edit', MerchEdit::class)->name('admin.merch.edit');
 
     // ========== Collab ==========
     Route::get('/collab', CollabList::class)->name('admin.collab.index');

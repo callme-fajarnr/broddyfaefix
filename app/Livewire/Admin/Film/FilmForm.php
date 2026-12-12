@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Admin\Film;
 
+use Livewire\Attributes\Locked;
+
 use App\Models\Film;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
@@ -15,6 +17,7 @@ class FilmForm extends Component
     public $link_youtube = '';
     public $tahun = '';
 
+    #[Locked]
     public $mode = 'create';
 
     public function mount($film = null)

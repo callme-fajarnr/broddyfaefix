@@ -2,19 +2,25 @@
 
 namespace App\Livewire\Admin\Logo;
 
+use App\Support\Media;
+
+use Livewire\Attributes\Locked;
+
 use App\Models\Logo;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Layout;
-use Illuminate\Support\Facades\Storage;
 
 class LogoForm extends Component
 {
     use WithFileUploads;
 
     public $uploadedLogo; // File upload (TemporaryUploadedFile)
+    #[Locked]
     public $existingLogo = null; // Nama file lama dari DB
+    #[Locked]
     public $logoId = null; // ID untuk edit
+    #[Locked]
     public $mode = 'create';
 
     public function mount($logo = null)
@@ -30,49 +36,33 @@ class LogoForm extends Component
     {
         $rules = [
             'uploadedLogo' => ($this->mode === 'create' || !$this->existingLogo)
-                ? 'required|image|mimes:png,jpg,jpeg|max:5120'
-                : 'nullable|image|mimes:png,jpg,jpeg|max:5120',
+                ? 'required|image|mimes:png,jpg,jpeg,webp|max:5120'
+                : 'nullable|image|mimes:png,jpg,jpeg,webp|max:5120',
         ];
 
         $this->validate($rules);
 
         if ($this->mode === 'create') {
             $this->createLogo();
-
-            // panggil event JS
-            $this->dispatch('logo-created');
         } else {
             $this->updateLogo();
-
-            // panggil event JS
-            $this->dispatch('logo-updated');
         }
     }
 
     private function createLogo()
     {
         try {
-            $random = rand(10000, 99999);
-            $filename = 'Logo_' . $random . '.' . $this->uploadedLogo->getClientOriginalExtension();
-
-            $this->uploadedLogo->storeAs('img/', $filename, 'public');
+            $filename = Media::store($this->uploadedLogo, 'logo');
 
             Logo::create([
                 'logo' => $filename,
             ]);
 
             $this->resetForm();
-            // ✅ kirim event sukses + redirect
-            $this->dispatch('notify', [
-                'type' => 'success',
-                'message' => 'Data Info berhasil disimpan!',
-                'redirect' => route('admin.logo.index'),
-            ]);
+            $this->dispatch('logo-created');
         } catch (\Exception $e) {
-            $this->dispatch('notify', [
-                'type' => 'error',
-                'message' => 'Gagal menyimpan data: ' . $e->getMessage(),
-            ]);
+            report($e);
+            $this->dispatch('failed-create-logo', message: 'Terjadi kesalahan saat menyimpan data.');
         }
     }
 
@@ -81,34 +71,16 @@ class LogoForm extends Component
         try {
             $logo = Logo::findOrFail($this->logoId);
 
-            if ($this->uploadedLogo && is_object($this->uploadedLogo)) {
-                // Hapus file lama jika ada
-                if (!empty($this->existingLogo) && Storage::disk('public')->exists('img/' . $this->existingLogo)) {
-                    Storage::disk('public')->delete('img/' . $this->existingLogo);
-                }
-
-                // Simpan file baru
-                $random = rand(10000, 99999);
-                $filename = 'Logo_' . $random . '.' . $this->uploadedLogo->getClientOriginalExtension();
-
-                $this->uploadedLogo->storeAs('img/', $filename, 'public');
-                $logo->update(['logo' => $filename]);
-            } else {
-                $logo->update(['logo' => $this->existingLogo]);
+            if ($this->uploadedLogo) {
+                $logo->update(['logo' => Media::store($this->uploadedLogo, 'logo')]);
+                Media::delete($this->existingLogo);
             }
 
             $this->resetForm();
-            // ✅ Notifikasi sukses & redirect
-            $this->dispatch('notify', [
-                'type' => 'success',
-                'message' => 'Data berhasil diperbarui!',
-                'redirect' => route('admin.logo.index'),
-            ]);
+            $this->dispatch('logo-updated');
         } catch (\Exception $e) {
-            $this->dispatch('notify', [
-                'type' => 'error',
-                'message' => 'Gagal memperbarui data: ' . $e->getMessage(),
-            ]);
+            report($e);
+            $this->dispatch('failed-update-logo', message: 'Terjadi kesalahan saat menyimpan data.');
         }
     }
 

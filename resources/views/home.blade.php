@@ -39,8 +39,8 @@
                     @if($image)
                         <div class="gallery-item">
                             <a wire:navigate href="{{ route($routes[$index] ?? 'home') }}">
-                                <img 
-                                    src="{{ asset('storage/img/' . $image) }}" 
+                                <img loading="{{ $index < 3 ? 'eager' : 'lazy' }}" decoding="async" 
+                                    src="{{ \App\Support\Media::url($image) }}" 
                                     alt="Gambar {{ $utama->judul ?? 'Utama' }}" 
                                     >
                             </a>

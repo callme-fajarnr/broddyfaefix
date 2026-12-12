@@ -3,7 +3,7 @@
         <div class="footer-content">
 
             <div class="footer-left">
-                <a href="/info">ACCOUNT</a>
+                <a href="{{ url('/info') }}">ACCOUNT</a>
 
                 @if(!empty($info->instagram))
                     <a href="{{ $info->instagram }}" target="_blank">INSTAGRAM</a>

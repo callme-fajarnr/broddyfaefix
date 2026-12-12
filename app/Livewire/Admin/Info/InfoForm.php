@@ -2,11 +2,14 @@
 
 namespace App\Livewire\Admin\Info;
 
+use App\Support\Media;
+
+use Livewire\Attributes\Locked;
+
 use App\Models\Info;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Layout;
-use Illuminate\Support\Facades\Storage;
 
 class InfoForm extends Component
 {
@@ -16,6 +19,7 @@ class InfoForm extends Component
 
     public $infoId;
     public $image;
+    #[Locked]
     public $existingImage = null;
     public $deskripsi = '';
     public $email_bisnis = '';
@@ -27,6 +31,7 @@ class InfoForm extends Component
     public $itunes = '';
     public $instagram = '';
 
+    #[Locked]
     public $mode = 'create';
 
     public function mount($info = null)
@@ -62,33 +67,24 @@ class InfoForm extends Component
         ];
 
         if ($this->mode === 'create') {
-            $rules['image'] = 'required|image|mimes:png,jpg,jpeg|max:5120';
+            $rules['image'] = 'required|image|mimes:png,jpg,jpeg,webp|max:5120';
         } else {
-            $rules['image'] = 'nullable|image|mimes:png,jpg,jpeg|max:5120';
+            $rules['image'] = 'nullable|image|mimes:png,jpg,jpeg,webp|max:5120';
         }
 
         $this->validate($rules);
 
         if ($this->mode === 'create') {
             $this->createInfo();
-
-            // panggil event JS
-            $this->dispatch('info-created');
         } else {
             $this->updateInfo();
-
-            // panggil event JS
-            $this->dispatch('info-updated');
         }
     }
 
     private function createInfo()
     {
         try {
-            $random   = rand(10000, 99999);
-            $filename = 'Info_' . $random . '.' . $this->image->getClientOriginalExtension();
-
-            $this->image->storeAs('img/', $filename, 'public');
+            $filename = Media::store($this->image, 'info');
 
             Info::create([
                 'image'         => $filename,
@@ -105,17 +101,10 @@ class InfoForm extends Component
 
             $this->resetForm();
 
-            // ✅ kirim event sukses + redirect
-            $this->dispatch('notify', [
-                'type' => 'success',
-                'message' => 'Data Info berhasil disimpan!',
-                'redirect' => route('admin.info.index'),
-            ]);
+            $this->dispatch('info-created');
         } catch (\Exception $e) {
-            $this->dispatch('notify', [
-                'type' => 'error',
-                'message' => 'Gagal menyimpan data: ' . $e->getMessage(),
-            ]);
+            report($e);
+            $this->dispatch('failed-create-info', message: 'Terjadi kesalahan saat menyimpan data.');
         }
     }
 
@@ -134,35 +123,22 @@ class InfoForm extends Component
                 'instagram' => $this->instagram,
             ];
 
-            if ($this->image && is_object($this->image)) {
-                if (!empty($this->existingImage) && Storage::disk('public')->exists('img/' . $this->existingImage)) {
-                    Storage::disk('public')->delete('img/' . $this->existingImage);
-                }
+            $replaced = null;
 
-                $random   = rand(10000, 99999);
-                $filename = 'Info_' . $random . '.' . $this->image->getClientOriginalExtension();
-
-                $this->image->storeAs('img/', $filename, 'public');
-                $data['image'] = $filename;
-            } else {
-                $data['image'] = $this->existingImage;
+            if ($this->image) {
+                $data['image'] = Media::store($this->image, 'info');
+                $replaced = $this->existingImage;
             }
 
             $this->info->update($data);
+            Media::delete($replaced);
 
             $this->resetForm();
 
-            // ✅ kirim event sukses + redirect
-            $this->dispatch('notify', [
-                'type' => 'success',
-                'message' => 'Data Info berhasil diperbarui!',
-                'redirect' => route('admin.info.index'),
-            ]);
+            $this->dispatch('info-updated');
         } catch (\Exception $e) {
-            $this->dispatch('notify', [
-                'type' => 'error',
-                'message' => 'Gagal memperbarui data: ' . $e->getMessage(),
-            ]);
+            report($e);
+            $this->dispatch('failed-update-info', message: 'Terjadi kesalahan saat menyimpan data.');
         }
     }
 

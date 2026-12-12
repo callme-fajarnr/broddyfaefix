@@ -2,13 +2,19 @@
 
 namespace App\Livewire\Admin\Collab;
 
+use Livewire\WithPagination;
+
 use App\Models\Collab;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
-use Illuminate\Support\Facades\Storage;
+use App\Support\Media;
 
 class CollabList extends Component
 {
+    use WithPagination;
+
+    protected $paginationTheme = 'bootstrap';
+
     protected $listeners = ['deleteCollab'];
 
     public function deleteCollab($id)
@@ -20,27 +26,10 @@ class CollabList extends Component
             return;
         }
 
-        // Hapus file banner jika ada
-        if ($collab->banner && Storage::disk('public')->exists('img/' . $collab->banner)) {
-            Storage::disk('public')->delete('img/' . $collab->banner);
-        }
+        // Hapus banner dan semua foto galeri
+        array_map(Media::delete(...), [$collab->banner, ...$collab->photos()]);
 
-        // Hapus file image1 jika ada
-        if ($collab->image1 && Storage::disk('public')->exists('img/' . $collab->image1)) {
-            Storage::disk('public')->delete('img/' . $collab->image1);
-        }
-
-        // Hapus file image2 jika ada
-        if ($collab->image2 && Storage::disk('public')->exists('img/' . $collab->image2)) {
-            Storage::disk('public')->delete('img/' . $collab->image2);
-        }
-
-        // Hapus file image3 jika ada
-        if ($collab->image3 && Storage::disk('public')->exists('img/' . $collab->image3)) {
-            Storage::disk('public')->delete('img/' . $collab->image3);
-        }
-
-        // Hapus data merch dari database
+        // Hapus data collab dari database
         $collab->delete();
 
         // Dispatch event untuk trigger SweetAlert
@@ -50,6 +39,6 @@ class CollabList extends Component
     #[Layout('layout.auth')]
     public function render()
     {
-        return view('livewire.admin.collab.collab-list', ['collabs' => Collab::latest()->paginate(10),]);
+        return view('livewire.admin.collab.collab-list', ['collabs' => Collab::latest()->latest('id')->paginate(10),]);
     }
 }

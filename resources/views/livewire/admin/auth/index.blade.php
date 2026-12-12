@@ -1,205 +1,100 @@
-<div class="container-fluid">
+<div class="page">
+    <x-admin.header title="Akun" subtitle="Orang yang bisa masuk ke panel ini." />
 
-    <div class="card shadow-sm border-0">
+    @if (session()->has('success'))
+        <div class="notice" role="status">{{ session('success') }}</div>
+    @endif
+    @if (session()->has('error'))
+        <div class="notice danger" role="alert">{{ session('error') }}</div>
+    @endif
 
-        {{-- Header --}}
-        <div class="card-body border-bottom">
-
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-
-                <div>
-                    <h4 class="fw-bold mb-1">
-                        <i class="bi bi-people-fill me-2 text-primary"></i>
-                        Manajemen Akun
-                    </h4>
-
-                    <small class="text-muted">
-                        Kelola akun administrator yang dapat mengakses dashboard
-                    </small>
-                </div>
-
-                <span class="badge bg-primary fs-6 px-3 py-2">
-                    {{ $users->count() }} Akun
-                </span>
-
-            </div>
-
-        </div>
-
-        {{-- Alert --}}
-        @if (session()->has('success'))
-            <div class="px-4 pt-4">
-                <div class="alert alert-success border-0 shadow-sm">
-                    <i class="bi bi-check-circle-fill me-2"></i>
-                    {{ session('success') }}
-                </div>
-            </div>
-        @endif
-
-        {{-- Form --}}
-        <div class="card-body">
-
-            <form wire:submit.prevent="store">
-
-                <div class="row g-3">
-
-                    <div class="col-md-4">
-                        <label class="form-label fw-semibold">
-                            Nama Lengkap
-                        </label>
-
-                        <input type="text" class="form-control" placeholder="Masukkan nama" wire:model="name">
-
-                        @error('name')
-                            <small class="text-danger">{{ $message }}</small>
-                        @enderror
-                    </div>
-
-                    <div class="col-md-4">
-                        <label class="form-label fw-semibold">
-                            Email
-                        </label>
-
-                        <input type="email" class="form-control" placeholder="Masukkan email" wire:model="email">
-
-                        @error('email')
-                            <small class="text-danger">{{ $message }}</small>
-                        @enderror
-                    </div>
-
-                    <div class="col-md-4">
-                        <label class="form-label fw-semibold">
-                            Password
-                        </label>
-
-                        <input type="password" class="form-control" placeholder="Masukkan password"
-                            wire:model="password">
-
-                        @error('password')
-                            <small class="text-danger">{{ $message }}</small>
-                        @enderror
-                    </div>
-
-                </div>
-
-                <div class="mt-4">
-
-                    <button class="btn btn-primary px-4 rounded-pill">
-
-                        <i class="bi bi-person-plus-fill me-2"></i>
-                        Tambah Akun
-
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
-
-    </div>
-
-    {{-- Table --}}
-    <div class="card shadow-sm border-0 mt-4">
-
-        <div class="card-body">
-
-            <div class="table-responsive">
-
-                <table class="table align-middle">
-
-                    <thead class="table-light">
-
-                        <tr>
-                            <th>Pengguna</th>
-                            <th>Email</th>
-                            <th>Dibuat</th>
-                            <th width="120">Aksi</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        @forelse($users as $user)
-                            <tr>
-
-                                <td>
-
-                                    <div class="d-flex align-items-center gap-3">
-
-                                        <div class="user-avatar-table">
-
-                                            {{ strtoupper(substr($user->name, 0, 1)) }}
-
-                                        </div>
-
-                                        <div>
-
-                                            <div class="fw-semibold">
-                                                {{ $user->name }}
-                                            </div>
-
-                                            <small class="text-muted">
-                                                Administrator
-                                            </small>
-
-                                        </div>
-
+    <div class="panel">
+        <table class="table">
+            <thead><tr><th>Pengguna</th><th>Role</th><th>Dibuat</th><th class="end"><span class="sr-only">Aksi</span></th></tr></thead>
+            <tbody>
+                @foreach ($users as $user)
+                    <tr wire:key="user-{{ $user->id }}">
+                        <td>
+                            <div class="item">
+                                <div class="avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</div>
+                                <div>
+                                    <strong>{{ $user->name }}@if ($user->id === auth()->id()) <span class="tag" style="display:inline-block">Anda</span>@endif</strong>
+                                    <span>{{ $user->email }}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td data-label="Role">
+                            <select class="input" style="width: auto" aria-label="Role {{ $user->name }}"
+                                wire:key="role-{{ $user->id }}-{{ $user->role }}"
+                                wire:change="changeRole({{ $user->id }}, $event.target.value)" @disabled($user->id === auth()->id())>
+                                @foreach (\App\Models\User::ROLES as $value => $label)
+                                    <option value="{{ $value }}" @selected($user->role === $value)>{{ $label }}</option>
+                                @endforeach
+                            </select>
+                        </td>
+                        <td data-label="Dibuat" class="nowrap">{{ $user->created_at->locale('id')->translatedFormat('j M Y') }}</td>
+                        <td class="end">
+                            <div class="actions">
+                                <button type="button" class="icon-btn" wire:click="startReset({{ $user->id }})"
+                                    @disabled($user->id === auth()->id())
+                                    title="Atur ulang password" aria-label="Atur ulang password {{ $user->name }}">
+                                    <i class="bi bi-key"></i>
+                                </button>
+                                <button type="button" class="icon-btn danger" wire:click="delete({{ $user->id }})"
+                                    wire:confirm="Yakin hapus akun {{ $user->email }}?" @disabled($user->id === auth()->id())
+                                    title="Hapus" aria-label="Hapus {{ $user->name }}">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    @if ($resetId === $user->id)
+                        <tr class="reset-row" wire:key="reset-{{ $user->id }}">
+                            <td colspan="4">
+                                <form class="reset-form" wire:submit.prevent="resetPassword">
+                                    <x-admin.field label="Password baru untuk {{ $user->name }}" for="newPassword"
+                                        hint="Minimal 8 karakter. Salin sebelum menyimpan; akun ini akan keluar dari semua perangkat.">
+                                        <input wire:model="newPassword" type="text" id="newPassword" class="input"
+                                            autocomplete="off" required minlength="8" autofocus>
+                                    </x-admin.field>
+                                    <div class="actions reset-actions">
+                                        <button type="button" class="btn" wire:click="generatePassword">Buat acak</button>
+                                        <button type="button" class="btn" wire:click="cancelReset">Batal</button>
+                                        <button type="submit" class="btn btn-primary" wire:loading.attr="disabled" wire:target="resetPassword">Simpan password</button>
                                     </div>
-
-                                </td>
-
-                                <td>
-                                    {{ $user->email }}
-                                </td>
-
-                                <td>
-
-                                    <span class="badge bg-light text-dark">
-
-                                        {{ $user->created_at->format('d M Y') }}
-
-                                    </span>
-
-                                </td>
-
-                                <td>
-
-                                    <button class="btn btn-danger btn-sm rounded-pill"
-                                        wire:click="delete({{ $user->id }})">
-
-                                        <i class="bi bi-trash"></i>
-
-                                    </button>
-
-                                </td>
-
-                            </tr>
-
-                        @empty
-
-                            <tr>
-
-                                <td colspan="4" class="text-center py-5 text-muted">
-
-                                    <i class="bi bi-person-x fs-3 d-block mb-2"></i>
-
-                                    Belum ada akun
-
-                                </td>
-
-                            </tr>
-                        @endforelse
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
-
+                                </form>
+                            </td>
+                        </tr>
+                    @endif
+                @endforeach
+            </tbody>
+        </table>
     </div>
 
+    <form class="panel" wire:submit.prevent="store">
+        <div class="panel-head"><h2>Tambah Akun</h2></div>
+        <div class="panel-body">
+            <div class="fields">
+                <x-admin.field label="Nama lengkap" for="name">
+                    <input wire:model="name" type="text" id="name" class="input" autocomplete="off" required>
+                </x-admin.field>
+                <x-admin.field label="Email" for="email">
+                    <input wire:model="email" type="email" id="email" class="input" autocomplete="off" required>
+                </x-admin.field>
+                <x-admin.field label="Password" for="password" hint="Minimal 8 karakter.">
+                    <input wire:model="password" type="password" id="password" class="input" autocomplete="new-password" required minlength="8">
+                </x-admin.field>
+                <x-admin.field label="Role" for="role" hint="Admin hanya mengelola konten.">
+                    <select wire:model="role" id="role" class="input">
+                        @foreach (\App\Models\User::ROLES as $value => $label)
+                            <option value="{{ $value }}">{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </x-admin.field>
+            </div>
+        </div>
+        <div class="panel-foot">
+            <button type="submit" class="btn btn-primary" wire:loading.attr="disabled" wire:target="store">Tambah akun</button>
+        </div>
+    </form>
 </div>

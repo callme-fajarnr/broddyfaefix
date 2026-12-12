@@ -6,11 +6,24 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
+
+    public const SUPERADMIN = 'superadmin';
+
+    public const ADMIN = 'admin';
+
+    /** Label role untuk tampilan. */
+    public const ROLES = [
+        self::SUPERADMIN => 'Super Admin',
+        self::ADMIN => 'Admin',
+    ];
 
     /**
      * The attributes that are mass assignable.
@@ -22,6 +35,38 @@ class User extends Authenticatable
         'email',
         'password',
     ];
+
+    /**
+     * Ganti password lalu keluarkan akun ini dari perangkat lain
+     * (sesi di database dan cookie "Ingat saya").
+     */
+    public function changePassword(string $password, ?string $keepSessionId = null): void
+    {
+        $this->forceFill([
+            'password' => $password, // di-hash oleh cast
+            'remember_token' => Str::random(60),
+        ])->save();
+
+        if (config('session.driver') === 'database') {
+            DB::table(config('session.table', 'sessions'))
+                ->where('user_id', $this->id)
+                ->when($keepSessionId, fn ($query) => $query->where('id', '!=', $keepSessionId))
+                ->delete();
+        }
+
+        // tautan "lupa password" yang masih beredar ikut dibatalkan
+        Password::deleteToken($this);
+    }
+
+    public function isSuperadmin(): bool
+    {
+        return $this->role === self::SUPERADMIN;
+    }
+
+    public function roleLabel(): string
+    {
+        return self::ROLES[$this->role] ?? self::ROLES[self::ADMIN];
+    }
 
     /**
      * The attributes that should be hidden for serialization.

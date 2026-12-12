@@ -16,7 +16,7 @@
             <div class="image-center">
                 {{-- <img src="https://placebear.com/420/590"  alt="Foto Profil"> --}}
                 @if ($info && $info->image)
-                    <img src="{{ asset('storage/img/' . $info->image) }}" 
+                    <img src="{{ \App\Support\Media::url($info->image) }}" 
                          alt="Foto Profil" 
                          class="img-fluid rounded shadow-sm"
                          style="max-width: 420px; height: auto; object-fit: cover;">
@@ -84,7 +84,7 @@
                 @if (!empty($info->nomor_booking))
                     <p>
                         <strong>Nomor Booking:</strong>
-                        <a href="mailto:{{ $info->nomor_booking }}">{{ $info->nomor_booking }}</a>
+                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $info->nomor_booking) }}">{{ $info->nomor_booking }}</a>
                     </p>
                 @endif
             </div>

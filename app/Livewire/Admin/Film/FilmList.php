@@ -2,14 +2,19 @@
 
 namespace App\Livewire\Admin\Film;
 
+use Livewire\WithPagination;
+
 use App\Models\Film;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
-use Illuminate\Support\Facades\Storage;
 
 
 class FilmList extends Component
 {
+    use WithPagination;
+
+    protected $paginationTheme = 'bootstrap';
+
     protected $listeners = ['deleteFilm'];
 
     public function deleteFilm($id): void
@@ -22,11 +27,6 @@ class FilmList extends Component
         }
 
         try {
-            // kalau ada image, hapus dulu
-            if ($film->image && Storage::disk('public')->exists('img/film/' . $film->image)) {
-                Storage::disk('public')->delete('img/film/' . $film->image);
-            }
-
             $film->delete();
 
             // kirim event sukses ke JS
@@ -39,6 +39,6 @@ class FilmList extends Component
     #[Layout('layout.auth')]
     public function render()
     {
-        return view('livewire.admin.film.film-list', ['films' => Film::latest()->paginate(10),]);
+        return view('livewire.admin.film.film-list', ['films' => Film::latest()->latest('id')->paginate(10),]);
     }
 }

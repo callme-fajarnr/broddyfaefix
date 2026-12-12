@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Admin\Utama;
 
+use Livewire\WithPagination;
+
 use App\Models\Utama;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
@@ -9,6 +11,10 @@ use Illuminate\Support\Facades\Storage;
 
 class UtamaList extends Component
 {
+    use WithPagination;
+
+    protected $paginationTheme = 'bootstrap';
+
     protected $listeners = ['deleteUtama'];
 
     public function deleteUtama($id)
@@ -40,6 +46,6 @@ class UtamaList extends Component
     #[Layout('layout.auth')]
     public function render()
     {
-        return view('livewire.admin.utama.utama-list', ['utamas' => Utama::latest()->paginate(10),]);
+        return view('livewire.admin.utama.utama-list', ['utamas' => Utama::latest()->latest('id')->paginate(10),]);
     }
 }

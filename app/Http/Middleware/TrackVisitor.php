@@ -2,29 +2,35 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Visitor;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-use App\Models\Visitor;
-
 class TrackVisitor
 {
     /**
-     * Handle an incoming request.
-     *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * Catat hanya kunjungan halaman publik yang berhasil dibuka.
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (!$request->is('admin*')) {
+        $response = $next($request);
 
-            Visitor::create([
-                'ip' => $request->ip(),
-                'url' => $request->path()
-            ]);
+        if (
+            $request->isMethod('GET')
+            && $response->isSuccessful()
+            && ! $request->is('admin*', 'livewire*', 'storage*', 'login', 'lupa-password', 'reset-password*', 'up')
+        ) {
+            try {
+                Visitor::create([
+                    'ip' => $request->ip(),
+                    'url' => $request->path(),
+                ]);
+            } catch (\Throwable $e) {
+                report($e); // statistik tidak boleh membuat halaman gagal
+            }
         }
 
-        return $next($request);
+        return $response;
     }
 }

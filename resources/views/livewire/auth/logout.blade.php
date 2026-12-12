@@ -1,11 +1,5 @@
 <div>
-    <li class="nav-item">
-        <button type="button"
-                wire:click="logout"
-                class="nav-link text-danger border-0 bg-transparent">
-            <i class="bi bi-box-arrow-right"></i>
-            <span class="d-none d-md-inline">Logout</span>
-        </button>
-    </li>
-
+    <button type="button" class="icon-btn" wire:click="logout" title="Keluar" aria-label="Keluar">
+        <i class="bi bi-box-arrow-right"></i>
+    </button>
 </div>

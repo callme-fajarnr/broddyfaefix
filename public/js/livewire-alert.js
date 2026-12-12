@@ -1,3 +1,6 @@
+// alamat dasar website, supaya redirect tetap benar bila dipasang di subfolder
+const appBase = document.currentScript.src.split('/js/livewire-alert.js')[0];
+
 document.addEventListener('livewire:init', () => {
     // ✅ UTAMA — create & update
     Livewire.on('utama-created', () => {
@@ -8,7 +11,7 @@ document.addEventListener('livewire:init', () => {
             timer: 1800,
             showConfirmButton: false,
         }).then(() => {
-            window.location.href = '/admin/utama'; // redirect ke list utama
+            window.location.href = appBase + '/admin/utama'; // redirect ke list utama
         });
     });
 
@@ -20,7 +23,7 @@ document.addEventListener('livewire:init', () => {
             timer: 1800,
             showConfirmButton: false,
         }).then(() => {
-            window.location.href = '/admin/utama';
+            window.location.href = appBase + '/admin/utama';
         });
     });
 
@@ -49,7 +52,7 @@ document.addEventListener('livewire:init', () => {
             timer: 1800,
             showConfirmButton: false,
         }).then(() => {
-            window.location.href = '/admin/info';
+            window.location.href = appBase + '/admin/info';
         });
     });
 
@@ -61,7 +64,7 @@ document.addEventListener('livewire:init', () => {
             timer: 1800,
             showConfirmButton: false,
         }).then(() => {
-            window.location.href = '/admin/info';
+            window.location.href = appBase + '/admin/info';
         });
     });
 
@@ -86,11 +89,11 @@ document.addEventListener('livewire:init', () => {
         Swal.fire({
             icon: 'success',
             title: 'Berhasil!',
-            text: 'Data info berhasil ditambahkan.',
+            text: 'Data logo berhasil ditambahkan.',
             timer: 1800,
             showConfirmButton: false,
         }).then(() => {
-            window.location.href = '/admin/logo';
+            window.location.href = appBase + '/admin/logo';
         });
     });
 
@@ -102,7 +105,7 @@ document.addEventListener('livewire:init', () => {
             timer: 1800,
             showConfirmButton: false,
         }).then(() => {
-            window.location.href = '/admin/logo';
+            window.location.href = appBase + '/admin/logo';
         });
     });
 
@@ -131,7 +134,7 @@ document.addEventListener('livewire:init', () => {
             timer: 1800,
             showConfirmButton: false,
         }).then(() => {
-            window.location.href = '/admin/film';
+            window.location.href = appBase + '/admin/film';
         });
     });
 
@@ -143,7 +146,7 @@ document.addEventListener('livewire:init', () => {
             timer: 1800,
             showConfirmButton: false,
         }).then(() => {
-            window.location.href = '/admin/film';
+            window.location.href = appBase + '/admin/film';
         });
     });
 
@@ -168,11 +171,11 @@ document.addEventListener('livewire:init', () => {
         Swal.fire({
             icon: 'success',
             title: 'Berhasil!',
-            text: 'Data msuik berhasil ditambahkan.',
+            text: 'Data musik berhasil ditambahkan.',
             timer: 1800,
             showConfirmButton: false,
         }).then(() => {
-            window.location.href = '/admin/musik';
+            window.location.href = appBase + '/admin/musik';
         });
     });
 
@@ -184,14 +187,14 @@ document.addEventListener('livewire:init', () => {
             timer: 1800,
             showConfirmButton: false,
         }).then(() => {
-            window.location.href = '/admin/musik';
+            window.location.href = appBase + '/admin/musik';
         });
     });
 
     Livewire.on('failed-create-musik', ({ message }) => {
         Swal.fire({
             icon: 'error',
-            title: 'Gagal menambah data film!',
+            title: 'Gagal menambah data musik!',
             text: message || 'Terjadi kesalahan saat menyimpan data.',
         });
     });
@@ -199,7 +202,7 @@ document.addEventListener('livewire:init', () => {
     Livewire.on('failed-update-musik', ({ message }) => {
         Swal.fire({
             icon: 'error',
-            title: 'Gagal memperbarui data film!',
+            title: 'Gagal memperbarui data musik!',
             text: message || 'Terjadi kesalahan saat memperbarui data.',
         });
     });
@@ -209,11 +212,11 @@ document.addEventListener('livewire:init', () => {
         Swal.fire({
             icon: 'success',
             title: 'Berhasil!',
-            text: 'Data merch berhasil ditambahkan.',
+            text: 'Data souvenir berhasil ditambahkan.',
             timer: 1800,
             showConfirmButton: false,
         }).then(() => {
-            window.location.href = '/admin/merch';
+            window.location.href = appBase + '/admin/souvenir';
         });
     });
 
@@ -221,18 +224,18 @@ document.addEventListener('livewire:init', () => {
         Swal.fire({
             icon: 'success',
             title: 'Berhasil!',
-            text: 'Data merch berhasil diperbarui.',
+            text: 'Data souvenir berhasil diperbarui.',
             timer: 1800,
             showConfirmButton: false,
         }).then(() => {
-            window.location.href = '/admin/merch';
+            window.location.href = appBase + '/admin/souvenir';
         });
     });
 
     Livewire.on('failed-create-merch', ({ message }) => {
         Swal.fire({
             icon: 'error',
-            title: 'Gagal menambah data merch!',
+            title: 'Gagal menambah data souvenir!',
             text: message || 'Terjadi kesalahan saat menyimpan data.',
         });
     });
@@ -240,7 +243,7 @@ document.addEventListener('livewire:init', () => {
     Livewire.on('failed-update-merch', ({ message }) => {
         Swal.fire({
             icon: 'error',
-            title: 'Gagal memperbarui data merch!',
+            title: 'Gagal memperbarui data souvenir!',
             text: message || 'Terjadi kesalahan saat memperbarui data.',
         });
     });
@@ -254,7 +257,7 @@ document.addEventListener('livewire:init', () => {
             timer: 1800,
             showConfirmButton: false,
         }).then(() => {
-            window.location.href = '/admin/collab';
+            window.location.href = appBase + '/admin/collab';
         });
     });
 
@@ -266,7 +269,7 @@ document.addEventListener('livewire:init', () => {
             timer: 1800,
             showConfirmButton: false,
         }).then(() => {
-            window.location.href = '/admin/collab';
+            window.location.href = appBase + '/admin/collab';
         });
     });
 
@@ -281,7 +284,7 @@ document.addEventListener('livewire:init', () => {
     Livewire.on('failed-update-collab', ({ message }) => {
         Swal.fire({
             icon: 'error',
-            title: 'Gagal memperbarui data colab!',
+            title: 'Gagal memperbarui data collab!',
             text: message || 'Terjadi kesalahan saat memperbarui data.',
         });
     });
@@ -295,7 +298,7 @@ document.addEventListener('livewire:init', () => {
             timer: 1800,
             showConfirmButton: false,
         }).then(() => {
-            window.location.href = '/admin/show';
+            window.location.href = appBase + '/admin/show';
         });
     });
 
@@ -307,7 +310,7 @@ document.addEventListener('livewire:init', () => {
             timer: 1800,
             showConfirmButton: false,
         }).then(() => {
-            window.location.href = '/admin/show';
+            window.location.href = appBase + '/admin/show';
         });
     });
 
@@ -326,4 +329,27 @@ document.addEventListener('livewire:init', () => {
             text: message || 'Terjadi kesalahan saat memperbarui data.',
         });
     });
+
+    /**
+     * ========= TOGGLE STATUS =========
+     */
+    const toast = (title) =>
+        Swal.fire({
+            toast: true,
+            icon: "success",
+            title,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 2000,
+        });
+
+    Livewire.on("sold-updated", ({ sold }) =>
+        toast(`Status souvenir diubah menjadi ${sold ? "Sold out" : "Tersedia"}`),
+    );
+    Livewire.on("tiket-updated", ({ tiket }) =>
+        toast(`Status tiket diubah menjadi ${tiket ? "Tersedia" : "Habis"}`),
+    );
+    Livewire.on("failed-update", ({ message }) =>
+        Swal.fire({ icon: "error", title: "Gagal!", text: message }),
+    );
 });

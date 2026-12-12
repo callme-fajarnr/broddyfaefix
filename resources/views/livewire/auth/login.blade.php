@@ -1,36 +1,38 @@
-<div>
-    {{-- In work, do what you enjoy. --}}
-    <div class="container d-flex justify-content-center align-items-center" style="height:100vh">
-    <div class="card shadow p-4" style="width: 400px;">
-        <h4 class="mb-3 text-center">Login</h4>
+<div class="guest">
+    <div class="login">
+        <form wire:submit.prevent="login" class="panel">
+            <div class="panel-body">
+                <h1>Masuk ke panel admin</h1>
+                <p class="muted">Broddyfae</p>
 
-        <form wire:submit.prevent="login">
-            <!-- Email -->
-            <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
-                <input wire:model.defer="email" type="email" id="email"
-                       class="form-control @error('email') is-invalid @enderror"
-                       placeholder="Masukkan email">
-                @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
-            </div>
+                @if (session('status'))
+                    <div class="notice" role="status" style="margin: 16px 0 0">{{ session('status') }}</div>
+                @endif
 
-            <!-- Password -->
-            <div class="mb-3">
-                <label for="password" class="form-label">Password</label>
-                <input wire:model.defer="password" type="password" id="password"
-                       class="form-control @error('password') is-invalid @enderror"
-                       placeholder="Masukkan password">
-                @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
-            </div>
+                <x-admin.field label="Email" for="email">
+                    <input wire:model="email" type="email" id="email" class="input" autocomplete="username" required autofocus
+                        aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}">
+                </x-admin.field>
 
-            <!-- Tombol -->
-            <div class="d-grid">
-                <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                <x-admin.field label="Password" for="password">
+                    <input wire:model="password" type="password" id="password" class="input" autocomplete="current-password" required
+                        aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}">
+                </x-admin.field>
+
+                <div class="login-row">
+                    <label class="check">
+                        <input wire:model="remember" type="checkbox"> Ingat saya
+                    </label>
+                    <a href="{{ route('password.request') }}">Lupa password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary" wire:loading.attr="disabled">
+                    <span wire:loading.remove wire:target="login">Masuk</span>
+                    <span wire:loading wire:target="login">Memeriksa…</span>
                 </button>
             </div>
         </form>
-    </div>
-</div>
 
+        <a class="login-back" href="{{ route('home') }}">Kembali ke website</a>
+    </div>
 </div>

@@ -1,12 +1,12 @@
-<div class="show-section">
+<div class="show-section page-fill">
 
-    <div class="show-header">
+    <div class="show-header page-head">
         <h2 class="section-title-merch text-center mb-5"
             style="font-family: 'Jake Bitch Dude', sans-serif; font-size:20px">Show</h2>
 
-        <p class="show-subtitle">
+        {{-- <p class="show-subtitle">
             Upcoming performances & live events
-        </p>
+        </p> --}}
     </div>
 
     <div class="show-list">
@@ -97,5 +97,7 @@
         @endforelse
 
     </div>
+
+    {{ $shows->links('vendor.pagination.public') }}
 
 </div>

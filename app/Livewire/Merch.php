@@ -6,20 +6,16 @@ use Livewire\Component;
 use App\Models\Merch as MerchModel;
 
 class Merch extends Component
-{
-    public $merch;
+{    public function render()
+    {
+        $merchs = MerchModel::latest()->latest('id')->paginate(12);
 
-    public function mount()
-    {
-        // Ambil data pertama dari tabel infos
-        $this->merch = MerchModel::latest()->get();
-    }
-    public function render()
-    {
-        // return view('livewire.merch');
-        return view('merch', ['merchs' => $this->merch]) // pakai Blade biasa
+        // halaman di luar jangkauan (mis. ?page=999)
+        abort_if($merchs->currentPage() > $merchs->lastPage(), 404);
+
+        return view('merch', ['merchs' => $merchs]) // pakai Blade biasa
             ->layout('layout.app', [
-                'title' => 'Merch',
+                'title' => 'Souvenir',
                 'active' => 'merch', // <-- set active di sini
             ]); // layout dengan navbar
     }

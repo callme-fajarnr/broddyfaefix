@@ -2,11 +2,13 @@
 
 namespace App\Livewire\Admin\Utama;
 
+use App\Support\Media;
+use Livewire\Attributes\Locked;
+
 use App\Models\Utama;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Layout;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 #[Layout('layout.auth')]
@@ -17,13 +19,20 @@ class UtamaForm extends Component
     public ?Utama $utama = null;
 
     public $foto1, $foto2, $foto3, $foto4, $foto5, $foto6;
+    #[Locked]
     public $existingFoto1 = null;
+    #[Locked]
     public $existingFoto2 = null;
+    #[Locked]
     public $existingFoto3 = null;
+    #[Locked]
     public $existingFoto4 = null;
+    #[Locked]
     public $existingFoto5 = null;
+    #[Locked]
     public $existingFoto6 = null;
 
+    #[Locked]
     public $mode = 'create';
 
     public function mount($utama = null)
@@ -47,8 +56,8 @@ class UtamaForm extends Component
 
         foreach (range(1, 6) as $i) {
             $rules['foto' . $i] = $this->mode === 'create'
-                ? 'required|image|mimes:jpg,jpeg,png|max:5120'
-                : 'nullable|image|mimes:jpg,jpeg,png|max:5120';
+                ? 'required|image|mimes:jpg,jpeg,png,webp|max:5120'
+                : 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120';
         }
 
         $this->validate($rules);
@@ -76,15 +85,7 @@ class UtamaForm extends Component
         $data = ['id' => Str::uuid()];
 
         foreach (range(1, 6) as $i) {
-
-            $field = 'foto' . $i;
-
-            $filename = 'Utama_' . $i . '_' . rand(10000, 99999) . '.' .
-                $this->$field->getClientOriginalExtension();
-
-            $this->$field->storeAs('img/', $filename, 'public');
-
-            $data[$field] = $filename;
+            $data['foto' . $i] = Media::store($this->{'foto' . $i}, 'utama');
         }
 
         Utama::create($data);
@@ -93,32 +94,19 @@ class UtamaForm extends Component
     private function updateUtama()
     {
         $data = [];
+        $replaced = [];
 
         foreach (range(1, 6) as $i) {
-
             $field = 'foto' . $i;
-            $existing = 'existingFoto' . $i;
 
-            if ($this->$field && is_object($this->$field)) {
-
-                if (
-                    !empty($this->$existing) &&
-                    Storage::disk('public')->exists('img/' . $this->$existing)
-                ) {
-                    Storage::disk('public')->delete('img/' . $this->$existing);
-                }
-
-                $filename = 'Utama_' . $i . '_' . rand(10000, 99999) . '.' .
-                    $this->$field->getClientOriginalExtension();
-
-                $this->$field->storeAs('img/', $filename, 'public');
-                $data[$field] = $filename;
-            } else {
-                $data[$field] = $this->$existing;
+            if ($this->$field) {
+                $data[$field] = Media::store($this->$field, 'utama');
+                $replaced[] = $this->{'existingFoto' . $i};
             }
         }
 
         $this->utama->update($data);
+        array_map(Media::delete(...), $replaced);
     }
 
     public function render()

@@ -2,13 +2,19 @@
 
 namespace App\Livewire\Admin\Merch;
 
+use Livewire\WithPagination;
+
 use App\Models\Merch;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
-use Illuminate\Support\Facades\Storage;
+use App\Support\Media;
 
 class MerchList extends Component
 {
+    use WithPagination;
+
+    protected $paginationTheme = 'bootstrap';
+
     protected $listeners = ['deleteMerch'];
 
     public function deleteMerch($id)
@@ -16,19 +22,12 @@ class MerchList extends Component
         $merch = Merch::find($id);
 
         if (!$merch) {
-            $this->dispatch('failed-delete-merch', message: 'Merch tidak ditemukan.');
+            $this->dispatch('failed-delete-merch', message: 'Souvenir tidak ditemukan.');
             return;
         }
 
-        // Hapus file image1 jika ada
-        if ($merch->image1 && Storage::disk('public')->exists('img/' . $merch->image1)) {
-            Storage::disk('public')->delete('img/' . $merch->image1);
-        }
-
-        // Hapus file image2 jika ada
-        if ($merch->image2 && Storage::disk('public')->exists('img/' . $merch->image2)) {
-            Storage::disk('public')->delete('img/' . $merch->image2);
-        }
+        // Hapus semua foto dan size chart
+        array_map(Media::delete(...), [...$merch->photos(), $merch->size_chart]);
 
         // Hapus data merch dari database
         $merch->delete();
@@ -42,7 +41,7 @@ class MerchList extends Component
         $merch = Merch::find($id);
 
         if (!$merch) {
-            $this->dispatch('failed-update', message: 'Data merch tidak ditemukan.');
+            $this->dispatch('failed-update', message: 'Data souvenir tidak ditemukan.');
             return;
         }
 
@@ -56,6 +55,6 @@ class MerchList extends Component
     #[Layout('layout.auth')]
     public function render()
     {
-        return view('livewire.admin.merch.merch-list', ['merchs' => Merch::latest()->paginate(10),]);
+        return view('livewire.admin.merch.merch-list', ['merchs' => Merch::latest()->latest('id')->paginate(10),]);
     }
 }

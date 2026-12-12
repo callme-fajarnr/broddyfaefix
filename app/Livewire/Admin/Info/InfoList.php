@@ -11,6 +11,10 @@ use Illuminate\Support\Facades\Storage;
 
 class InfoList extends Component
 {
+    use WithPagination;
+
+    protected $paginationTheme = 'bootstrap';
+
     protected $listeners = ['deleteInfo'];
 
     public function deleteInfo($id)
@@ -34,6 +38,6 @@ class InfoList extends Component
     #[Layout('layout.auth')]
     public function render()
     {
-        return view('livewire.admin.info.info-list', ['infos' => Info::latest()->paginate(10),]);
+        return view('livewire.admin.info.info-list', ['infos' => Info::latest()->latest('id')->paginate(10),]);
     }
 }

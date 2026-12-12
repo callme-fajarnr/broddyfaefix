@@ -3,19 +3,19 @@
     // Ambil logo terbaru dari database
     $logo = Logo::latest()->first();
 @endphp
-<div>
+<div class="site-header">
     <nav class="custom-navbar">
         <!-- Left -->
         <div class="nav-left">
-            <a href="/info" class="{{ $active === 'info' ? 'active' : '' }}">INFO</a>
-            <a href="/musik" class="{{ $active === 'music' ? 'active' : '' }}">MUSIC</a>
-            <a href="/film" class="{{ $active === 'film' ? 'active' : '' }}">FILM</a>
+            <a href="{{ url('/info') }}" class="{{ request()->routeIs('info') ? 'active' : '' }}">INFO</a>
+            <a href="{{ url('/musik') }}" class="{{ request()->routeIs('musik') ? 'active' : '' }}">MUSIC</a>
+            <a href="{{ url('/film') }}" class="{{ request()->routeIs('film') ? 'active' : '' }}">FILM</a>
             <button class="nav-toggle" onclick="toggleMenu()">MENU</button>
         </div>
 
         <!-- Logo -->
         <div class="nav-logo">
-            <a href="/" class="{{ $active === 'broddyfae' ? 'active' : '' }}">
+            <a href="{{ url('/') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">
                 {{-- BRODDYFAE<sup>®</sup> --}}
                 @if ($logo && $logo->logo && file_exists(public_path('storage/img/' . $logo->logo)))
                     <img 
@@ -32,20 +32,20 @@
 
         <!-- Right -->
         <div class="nav-right">
-            <a href="/merch" class="{{ $active === 'merch' ? 'active' : '' }}">MERCH</a>
-            <a href="/collab" class="{{ $active === 'collab' ? 'active' : '' }}">COLLAB</a>
-            <a href="/show" class="{{ $active === 'show' ? 'active' : '' }}">SHOW</a>
-            <a href="/show" class="cart-mobile {{ $active === 'show' ? 'active' : '' }}">SHOW</a>
+            <a href="{{ url('/souvenir') }}" class="{{ request()->routeIs('merch*') ? 'active' : '' }}">SOUVENIR</a>
+            <a href="{{ url('/collab') }}" class="{{ request()->routeIs('collab*') ? 'active' : '' }}">COLLAB</a>
+            <a href="{{ url('/show') }}" class="{{ request()->routeIs('show') ? 'active' : '' }}">SHOW</a>
+            <a href="{{ url('/show') }}" class="cart-mobile {{ request()->routeIs('show') ? 'active' : '' }}">SHOW</a>
         </div>
     </nav>
 
     <!-- Dropdown menu -->
     <div class="nav-menu" id="navMenu">
-        <a href="/info" class="{{ $active === 'info' ? 'active' : '' }}">INFO</a>
-        <a href="/musik" class="{{ $active === 'music' ? 'active' : '' }}">MUSIC</a>
-        <a href="/film" class="{{ $active === 'film' ? 'active' : '' }}">FILM</a>
-        <a href="/merch" class="{{ $active === 'merch' ? 'active' : '' }}">MERCH</a>
-        <a href="/collab" class="{{ $active === 'collab' ? 'active' : '' }}">COLLAB</a>
-        <a href="/show" class="{{ $active === 'show' ? 'active' : '' }}">SHOW</a>
+        <a href="{{ url('/info') }}" class="{{ request()->routeIs('info') ? 'active' : '' }}">INFO</a>
+        <a href="{{ url('/musik') }}" class="{{ request()->routeIs('musik') ? 'active' : '' }}">MUSIC</a>
+        <a href="{{ url('/film') }}" class="{{ request()->routeIs('film') ? 'active' : '' }}">FILM</a>
+        <a href="{{ url('/souvenir') }}" class="{{ request()->routeIs('merch*') ? 'active' : '' }}">SOUVENIR</a>
+        <a href="{{ url('/collab') }}" class="{{ request()->routeIs('collab*') ? 'active' : '' }}">COLLAB</a>
+        <a href="{{ url('/show') }}" class="{{ request()->routeIs('show') ? 'active' : '' }}">SHOW</a>
     </div>
 </div>

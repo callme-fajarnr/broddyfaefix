@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Admin\Musik;
 
+use Livewire\WithPagination;
+
 use Livewire\Component;
 use Livewire\Attributes\Layout;
 use App\Models\Musik;
@@ -9,6 +11,10 @@ use Illuminate\Support\Facades\Storage;
 
 class MusikList extends Component
 {
+    use WithPagination;
+
+    protected $paginationTheme = 'bootstrap';
+
     protected $listeners = ['deleteMusik'];
 
     public function deleteMusik($id)
@@ -32,6 +38,6 @@ class MusikList extends Component
     #[Layout('layout.auth')]
     public function render()
     {
-        return view('livewire.admin.musik.musik-list', ['musiks' => Musik::latest()->paginate(10),]);
+        return view('livewire.admin.musik.musik-list', ['musiks' => Musik::latest()->latest('id')->paginate(10),]);
     }
 }

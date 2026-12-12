@@ -8,8 +8,8 @@ html {
     font-family: Arial, sans-serif;
     min-height: 100%;
     /* cukup min-height */
-    overflow-x: hidden;
-    /* biar tidak ada scroll horizontal */
+    overflow-x: clip;
+    /* tanpa scroll horizontal; "hidden" akan mematikan position: sticky */
 }
 
 /* navbar */
@@ -1441,4 +1441,832 @@ html {
 .gallery-img:hover {
     transform: scale(1.02);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== PAGINATION HALAMAN PUBLIK ===== */
+.public-pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 32px 0 24px;
+    font-size: 12px;
+}
+
+.public-pagination a,
+.public-pagination span {
+    min-width: 32px;
+    padding: 6px 8px;
+    text-align: center;
+    color: #000;
+    text-decoration: none;
+}
+
+.public-pagination a:hover,
+.public-pagination .active {
+    color: #4caf50;
+}
+
+.public-pagination .active {
+    border-bottom: 1px solid currentColor;
+}
+
+.public-pagination .disabled {
+    color: #bbb;
+}
+
+/* Layar desktop yang pendek: sisakan ruang agar footer tidak terpotong */
+@media (min-width: 769px) {
+    .gallery-item {
+        height: min(87vh, calc(100vh - 114px));
+    }
+
+    .container-3 {
+        height: min(85vh, calc(100vh - 116px));
+    }
+
+    .container-3-film,
+    .container-3-colab {
+        height: min(86vh, calc(100vh - 116px));
+    }
+}
+
+/* ===== MERCH: DAFTAR ===== */
+.mg {
+    padding: 40px 0;
+    min-height: 60vh;
+}
+
+.mg .section-title-merch {
+    margin-bottom: 40px;
+}
+
+.mg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 0;
+    row-gap: 32px;
+}
+
+.mg-empty {
+    grid-column: 1 / -1;
+}
+
+.mg-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 8px 22px;
+    text-align: center;
+    color: #000;
+    text-decoration: none;
+    border: 1px dotted transparent;
+}
+
+.mg-card:hover,
+.mg-card:focus-visible {
+    color: #000;
+    border-color: #4caf50;
+}
+
+.mg-photo {
+    width: 100%;
+    aspect-ratio: 1;
+    margin-bottom: 20px;
+}
+
+.mg-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.mg-card.is-sold .mg-photo {
+    opacity: 0.55;
+}
+
+.mg-brand,
+.pd-brand,
+.pd-heading,
+.mg-quick,
+.pd-button {
+    font-family: "Conthrax", "Helvetica Neue", Arial, sans-serif;
+    text-transform: uppercase;
+}
+
+.mg-brand {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mg-name,
+.mg-price,
+.pd-name,
+.pd-price,
+.pd-line,
+.pd-desc,
+.pd-sizes {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.mg-name {
+    margin-top: 4px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.mg-price {
+    font-size: 12px;
+}
+
+.mg-quick {
+    margin-top: 16px;
+    font-size: 11px;
+    font-style: italic;
+    color: #4caf50;
+    text-decoration: underline;
+    visibility: hidden;
+}
+
+.mg-card:hover .mg-quick,
+.mg-card:focus-visible .mg-quick,
+.mg-card.is-sold .mg-quick {
+    visibility: visible;
+}
+
+/* layar sentuh tidak punya hover */
+@media (hover: none) {
+    .mg-quick {
+        visibility: visible;
+    }
+}
+
+@media (max-width: 768px) {
+    .mg {
+        padding: 24px 8px;
+    }
+
+    .mg-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 20px;
+    }
+
+    .mg-card {
+        padding: 8px 8px 14px;
+    }
+}
+
+/* ===== MERCH: DETAIL ===== */
+.pd {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr) minmax(0, 1fr);
+    align-items: start;
+}
+
+.pd-side {
+    position: sticky;
+    top: var(--header-h, 0px);
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--header-h, 0px));
+    padding: 24px 32px;
+    overflow-y: auto;
+}
+
+/* margin auto: di tengah layar, tapi tetap bisa di-scroll bila isinya panjang */
+.pd-side-inner {
+    margin: auto 0;
+}
+
+.pd-back {
+    display: inline-block;
+    margin-bottom: 28px;
+    font-size: 12px;
+    color: #000;
+}
+
+.pd-brand {
+    margin: 0;
+    padding-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 1px dotted #000;
+}
+
+.pd-name {
+    margin: 14px 0 8px;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.pd-price {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.pd-line {
+    margin: 0;
+    padding-bottom: 12px;
+    font-size: 12px;
+    border-bottom: 1px dotted #000;
+}
+
+.pd-heading {
+    margin: 28px 0 12px;
+    padding-bottom: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px dotted #000;
+}
+
+.pd-side-inner > .pd-heading:first-child {
+    margin-top: 0;
+}
+
+.pd-desc {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-line;
+    color: #444;
+}
+
+.pd-sizes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pd-sizes li {
+    padding: 6px 0;
+    font-size: 13px;
+    font-weight: 700;
+    border-top: 1px dotted #000;
+    border-bottom: 1px dotted #000;
+}
+
+.pd-chart {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    background: #fff;
+    border: 1px dotted #4caf50;
+    cursor: zoom-in;
+}
+
+.pd-chart img {
+    display: block;
+    width: 100%;
+}
+
+.pd-side-inner > .pd-button:first-child {
+    margin-top: 0;
+}
+
+.pd-button {
+    display: block;
+    margin-top: 28px;
+    padding: 14px;
+    font-size: 12px;
+    text-align: center;
+    color: #fff;
+    background: #000;
+    text-decoration: none;
+}
+
+.pd-button:hover {
+    color: #fff;
+    background: #4caf50;
+}
+
+.pd-button.is-sold {
+    background: #999;
+}
+
+.pd-track img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.pd-thumbs {
+    position: sticky;
+    bottom: 16px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pd-thumbs button {
+    width: 52px;
+    height: 62px;
+    padding: 3px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px dotted transparent;
+}
+
+.pd-thumbs button.on {
+    border-color: #4caf50;
+}
+
+.pd-thumbs img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pd-zoom {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.85);
+    cursor: zoom-out;
+}
+
+.pd-zoom img {
+    max-width: 100%;
+    max-height: 100%;
+    background: #fff;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* tablet & HP: foto digeser ke samping, lalu informasi, lalu ukuran */
+@media (max-width: 900px) {
+    .pd {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding: 16px;
+    }
+
+    .pd-side {
+        position: static;
+        height: auto;
+        padding: 0;
+        overflow: visible;
+    }
+
+    .pd-photos {
+        order: -1;
+    }
+
+    .pd-track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+    }
+
+    .pd-track img {
+        flex: 0 0 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: contain;
+        scroll-snap-align: center;
+    }
+
+    .pd-thumbs {
+        position: static;
+        margin-top: 10px;
+    }
+
+    .pd-back {
+        margin-bottom: 14px;
+    }
+}
+
+/* ===== NAVBAR DAN JUDUL HALAMAN TETAP DI ATAS ===== */
+.site-header {
+    display: flow-root; /* jarak atas navbar ikut menempel */
+    position: sticky;
+    top: 0;
+    z-index: 150;
+    background: #fff;
+}
+
+.page-head {
+    position: sticky;
+    top: var(--header-h, 0px);
+    z-index: 20;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    background: #fff;
+}
+
+/* Film & Collab di layar lebar men-scroll di dalam kolom tengah (padding 20px) */
+@media (min-width: 993px) {
+    .scroll-content-film .page-head,
+    .scroll-content-colab .page-head {
+        top: -20px;
+    }
+}
+
+/* ===== SOUVENIR: GANTI FOTO SAAT DISOROT ===== */
+/* kotak foto berukuran tetap: foto tegak tidak boleh membuatnya memanjang */
+.mg-photo {
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+.mg-photo img {
+    position: absolute;
+    inset: 0;
+}
+
+.mg-photo img.flip {
+    animation: mg-flip 0.45s ease-out;
+}
+
+@keyframes mg-flip {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mg-photo img.flip {
+        animation: none;
+    }
+}
+
+/* HP/tablet: Film & Collab men-scroll seluruh halaman; overflow hidden akan melepas judul */
+@media (max-width: 992px) {
+    .container-3-film,
+    .container-3-colab {
+        overflow: visible;
+    }
+}
+
+/* HP: Info pas satu layar (tanpa scroll halaman), jadi menu Biography/Contact tidak terdorong naik */
+@media (max-width: 768px) {
+    .container-3 {
+        height: calc(100vh - var(--header-h, 52px) - var(--footer-h, 80px));
+        height: calc(100dvh - var(--header-h, 52px) - var(--footer-h, 80px));
+    }
+}
+
+/* ===== FONT TEKS HALAMAN PUBLIK =====
+   Sama dengan nama produk di kartu souvenir. Header (navbar, judul halaman), ikon,
+   dan label bergaya Conthrax tidak diubah. */
+main,
+.footer,
+.footer *,
+main :not(.bi, .page-head, .page-head *, .section-title, .section-title *, .banner-text h1,
+    .mg-brand, .mg-quick, .pd-brand, .pd-heading, .pd-button) {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace !important;
+}
+
+/* ===== BINGKAI TITIK-TITIK SAAT KURSOR DI ATAS KONTEN =====
+   Pakai outline supaya tata letak tidak bergeser. */
+@media (hover: hover) {
+    /* kartu & panel: bingkai di luar, berjarak */
+    .product-item-merch,
+    .video-wrapper-film,
+    .colab-wrapper-colab,
+    .show-card,
+    .collab-gallery .gallery-item,
+    .scroll-content .image-center,
+    .scroll-content .content-text,
+    .scroll-content .contact-links,
+    .pd-side-inner {
+        outline: 1px dotted transparent;
+        outline-offset: 8px;
+    }
+
+    /* foto detail souvenir: beri sedikit ruang untuk bingkai */
+    .pd-track {
+        padding: 6px;
+    }
+
+    @media (min-width: 901px) {
+        .pd-track img + img {
+            margin-top: 12px;
+        }
+    }
+
+    .pd-track img {
+        outline: 1px dotted transparent;
+        outline-offset: 4px;
+    }
+
+    .product-item-merch:hover,
+    .video-wrapper-film:hover,
+    .colab-wrapper-colab:hover,
+    .show-card:hover,
+    .collab-gallery .gallery-item:hover,
+    .scroll-content .image-center:hover,
+    .scroll-content .content-text:hover,
+    .scroll-content .contact-links:hover,
+    .pd-side-inner:hover,
+    .pd-track img:hover {
+        outline-color: #4caf50;
+    }
+}
+
+/* ===== FONT NAVBAR ===== */
+.custom-navbar a,
+.nav-menu a,
+.nav-toggle,
+.cart-mobile {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* ===== INFO ===== */
+/* monospace tampak lebih besar daripada Arial, jadi ukurannya diturunkan */
+.content-text {
+    font-size: 14px;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 28px;
+    font-size: 12px;
+}
+
+/* layar lebar: kolom dipakai penuh supaya kontak muat berjajar ke samping */
+@media (min-width: 769px) {
+    .container-3 > .section-left,
+    .container-3 > .section-right {
+        display: none;
+    }
+
+    .container-3 > .section-center {
+        flex: 1;
+    }
+
+    .container-3 .scroll-content {
+        max-width: none;
+        padding: 0 24px;
+    }
+
+    .scroll-content .image-center,
+    .scroll-content .content-text {
+        max-width: 680px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* ===== HEADER TIPIS, MEPET ATAS, SELEBAR LAYAR ===== */
+.custom-navbar {
+    margin: 0;
+    padding: 0 24px;
+    height: 44px;
+}
+
+.nav-logo {
+    top: 50%;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* file logo berbentuk kotak dengan ruang kosong di atas-bawah: tampilkan bagian tengahnya saja */
+.nav-logo img {
+    width: 150px !important;
+    height: 40px !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+}
+
+/* judul halaman: rapat, tanpa ruang kosong di atas dan bawah */
+.page-head {
+    margin: 0 0 10px !important;
+    padding: 6px 0;
+}
+
+.container-show-merch {
+    padding-top: 0 !important;
+}
+
+.show-section {
+    padding-top: 0;
+}
+
+.show-header {
+    margin-bottom: 0;
+}
+
+.mg {
+    padding: 0 0 24px;
+}
+
+.top-menu {
+    padding: 4px 0;
+}
+
+.scroll-content-film,
+.scroll-content-colab {
+    padding-top: 0;
+}
+
+@media (min-width: 993px) {
+    .scroll-content-film .page-head,
+    .scroll-content-colab .page-head {
+        top: 0;
+    }
+}
+
+/* isi memenuhi sisa layar di antara header dan footer */
+@media (min-width: 769px) {
+    .gallery-item,
+    .container-3,
+    .container-3-film,
+    .container-3-colab {
+        height: calc(100vh - var(--header-h, 44px) - var(--footer-h, 40px));
+    }
+
+    .container-home {
+        padding: 0;
+    }
+
+    .gallery {
+        gap: 12px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .custom-navbar {
+        height: 40px;
+    }
+
+    .nav-logo {
+        margin-top: 0;
+    }
+
+    .nav-logo img {
+        width: 112px !important;
+        height: 30px !important;
+    }
+
+    .nav-left .nav-toggle,
+    .nav-right .cart-mobile {
+        margin-top: 0;
+    }
+
+    .nav-left .nav-toggle {
+        padding-left: 14px;
+    }
+
+    .nav-right .cart-mobile {
+        margin-right: 14px;
+    }
+}
+
+.show-list {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+/* menu kiri/kanan sejajar vertikal dengan logo */
+.nav-left,
+.nav-right {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    margin-bottom: 0;
+}
+
+/* ===== HALAMAN SATU LAYAR: header di atas, footer di bawah, isi di tengah ===== */
+.page-fill {
+    --fill-h: calc(100vh - var(--header-h, 44px) - var(--footer-h, 40px));
+    height: var(--fill-h);
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    scroll-padding-top: 50px;
+    box-sizing: border-box;
+}
+
+.page-fill::-webkit-scrollbar {
+    display: none;
+}
+
+.page-fill .page-head {
+    top: 0;
+    height: 40px;
+    margin: 0 0 10px !important;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.page-fill .page-head h2 {
+    margin: 0 !important;
+}
+
+/* Musik: tampilan awal (lebar 1200, sampul 250px, jarak 50px); hanya diberi ruang di atas
+   supaya baris pertama dan efek angkat saat hover tidak terpotong judul */
+.container-show-merch.page-fill {
+    padding-bottom: 24px !important;
+}
+
+.container-show-merch .product-container-merch {
+    padding-top: 14px;
+}
+
+.show-section.page-fill {
+    max-width: none;
+    padding: 0 20px 24px;
+}
+
+.show-section .show-list {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 8px;
+}
+
+/* Souvenir: tiap baris setinggi layar, foto memenuhinya seperti foto beranda */
+@media (min-width: 769px) {
+    .mg-fill {
+        scroll-snap-type: y proximity;
+    }
+
+    .mg-fill .mg-grid {
+        grid-auto-rows: calc(var(--fill-h) - 50px);
+        row-gap: 0;
+    }
+
+    .mg-fill .mg-card {
+        height: 100%;
+        box-sizing: border-box;
+        scroll-snap-align: start;
+    }
+
+    .mg-fill .mg-photo {
+        flex: 1;
+        min-height: 0;
+        aspect-ratio: auto;
+        margin-bottom: 12px;
+    }
+
+    .mg-fill .mg-photo img {
+        object-fit: cover;
+    }
+
+    /* footer tetap terlihat di halaman yang masih di-scroll penuh (mis. detail souvenir) */
+    .footer {
+        position: sticky;
+        bottom: 0;
+    }
+
+    .pd-side {
+        height: calc(100vh - var(--header-h, 44px) - var(--footer-h, 40px));
+    }
+}
+
+@media (max-width: 768px) {
+    .mg-fill .mg-photo {
+        aspect-ratio: 1;
+    }
+
+    .show-section.page-fill {
+        padding: 0 12px 24px;
+    }
+}
+
+/* HP & tablet: Film, Collab, dan beranda juga pas satu layar; isinya yang di-scroll */
+@media (max-width: 992px) {
+    .container-3-film,
+    .container-3-colab {
+        display: block;
+        height: calc(100vh - var(--header-h, 42px) - var(--footer-h, 40px));
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: none;
+    }
+
+    .container-3-film::-webkit-scrollbar,
+    .container-3-colab::-webkit-scrollbar {
+        display: none;
+    }
+
+    .container-3-film .page-head,
+    .container-3-colab .page-head {
+        top: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery-wrapper,
+    .container-home .gallery-item {
+        height: calc(100vh - var(--header-h, 42px) - var(--footer-h, 40px));
+    }
 }

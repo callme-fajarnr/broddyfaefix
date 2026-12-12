@@ -2,11 +2,14 @@
 
 namespace App\Livewire\Admin\Musik;
 
+use App\Support\Media;
+
+use Livewire\Attributes\Locked;
+
 use App\Models\Musik;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Layout;
-use Illuminate\Support\Facades\Storage;
 
 class MusikForm extends Component
 {
@@ -15,6 +18,7 @@ class MusikForm extends Component
     public ?Musik $musik = null;
 
     public $cover;
+    #[Locked]
     public $existingCover = null;
     public $judul = '';
     public $ciptaan = '';
@@ -22,6 +26,7 @@ class MusikForm extends Component
     public $link_spotify = '';
     public $link_itunes = '';
 
+    #[Locked]
     public $mode = 'create';
 
     public function mount($musik = null)
@@ -47,8 +52,8 @@ class MusikForm extends Component
             'link_spotify' => 'nullable|url',
             'link_itunes'  => 'nullable|url',
             'cover' => $this->mode === 'create'
-                ? 'required|image|mimes:jpg,jpeg,png|max:5120'
-                : 'nullable|image|mimes:jpg,jpeg,png|max:5120',
+                ? 'required|image|mimes:jpg,jpeg,png,webp|max:5120'
+                : 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ];
 
         $this->validate($rules);
@@ -64,16 +69,7 @@ class MusikForm extends Component
     {
         try {
 
-            $filename = 'Musik_' .
-                time() .
-                '.' .
-                $this->cover->getClientOriginalExtension();
-
-            $this->cover->storeAs(
-                'img/musik',
-                $filename,
-                'public'
-            );
+            $filename = Media::store($this->cover, 'musik');
 
             Musik::create([
                 'cover'        => $filename,
@@ -110,34 +106,15 @@ class MusikForm extends Component
                 'link_itunes'  => $this->link_itunes,
             ];
 
+            $replaced = null;
+
             if ($this->cover) {
-
-                if (
-                    $this->existingCover &&
-                    Storage::disk('public')->exists(
-                        'img/musik/' . $this->existingCover
-                    )
-                ) {
-                    Storage::disk('public')->delete(
-                        'img/musik/' . $this->existingCover
-                    );
-                }
-
-                $filename = 'Musik_' .
-                    time() .
-                    '.' .
-                    $this->cover->getClientOriginalExtension();
-
-                $this->cover->storeAs(
-                    'img/musik',
-                    $filename,
-                    'public'
-                );
-
-                $data['cover'] = $filename;
+                $data['cover'] = Media::store($this->cover, 'musik');
+                $replaced = $this->existingCover;
             }
 
             $this->musik->update($data);
+            Media::delete($replaced);
 
             $this->resetForm();
 

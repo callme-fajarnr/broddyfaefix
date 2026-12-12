@@ -16,5 +16,6 @@ class Show extends Model
         'tempat',
         'deskripsi',
         'tiket',
+        'link_tiket',
     ];
 }

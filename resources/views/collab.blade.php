@@ -3,15 +3,15 @@
   
     <div class="scroll-content-colab">
       <div class="section-center-colab">
-        <h2 class="section-title" style="font-family: 'Jake Bitch Dude', sans-serif; font-size:20px">Collaboration</h2>
+        <h2 class="section-title page-head" style="font-family: 'Jake Bitch Dude', sans-serif; font-size:20px">Collaboration</h2>
 
         <div class="collab-container-colab">
             @forelse ($collabs as $collab)
                 <div class="colab-wrapper-colab">
                     <div class="colab-embed-colab">
                         <a href="{{ route('collab.detail', $collab->id) }}">
-                            <img 
-                            src="{{ asset('storage/img/' . $collab->banner) }}" 
+                            <img loading="lazy" decoding="async" 
+                            src="{{ \App\Support\Media::url($collab->banner) }}" 
                             alt="{{ $collab->judul }}" 
                             class="img-fluid rounded shadow-sm">
                         </a>
@@ -33,6 +33,7 @@
             @endforelse
         </div>
 
+        {{ $collabs->links('vendor.pagination.public') }}
       </div>
     </div>
   
