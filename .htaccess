@@ -1,0 +1,21 @@
+# Dipakai bila domain mengarah ke folder proyek (mis. public_html di shared hosting).
+# Semua request diteruskan ke public/, dan file/folder internal ditutup.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # File tersembunyi (.env, .git, ...), kecuali .well-known
+    RewriteRule (^|/)\.(?!well-known) - [F,L]
+
+    # Kode aplikasi dan dependensi tidak boleh dibuka dari web
+    RewriteRule ^(app|bootstrap|config|database|lang|resources|routes|tests|vendor|node_modules)(/|$) - [F,L]
+    RewriteRule ^(artisan|vendor\.zip)$ - [F,L]
+    RewriteRule ^[^/]+\.(json|lock|xml|md|yml|yaml|zip|log)$ - [F,L]
+    RewriteRule ^[^/]*config\.js$ - [F,L]
+
+    # storage/: hanya /storage/img/... yang boleh (ditayangkan Laravel); sisanya (log, private, cache) ditutup
+    RewriteRule ^storage/(?!img/) - [F,L]
+
+    # Teruskan sisanya ke public/
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^(?!public/)(.*)$ public/$1 [L]
+</IfModule>
