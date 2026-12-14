@@ -39,8 +39,9 @@ use App\Livewire\Admin\Utama\{UtamaList, UtamaForm, UtamaEdit};
 Route::get('/', Home::class)->name('home');
 
 // Cadangan bila symlink public/storage tidak ada (umum di shared hosting).
-// Bila symlink ada, web server melayani file langsung dan route ini tidak terpakai.
-Route::get('/media/{path}', function (string $path) {
+// Alamatnya tetap /storage/img/...; bila symlink ada, web server melayani file
+// langsung dan route ini tidak terpakai.
+Route::get('/storage/img/{path}', function (string $path) {
     abort_if(str_contains($path, '..'), 404);
     $file = storage_path('app/public/img/' . $path);
     abort_unless(is_file($file), 404);
