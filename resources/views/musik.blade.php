@@ -9,7 +9,7 @@
                         src="{{ \App\Support\Media::url($musik->cover) }}" 
                         alt="{{ $musik->judul }}" 
                         class="d-block w-100 rounded-top"
-                        style="height: 250px; object-fit: cover;">
+                        style="height: auto; max-height: 460px; object-fit: contain;">
                 </div>
 
                 <div class="card-body-merch text-center">

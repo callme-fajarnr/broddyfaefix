@@ -1298,8 +1298,10 @@ html {
 
 .product-item-merch img {
     width: 100%;
-    height: 250px;
-    object-fit: cover;
+    height: auto;
+    /* cover tampil utuh (tidak terpotong/zoom) berapa pun ukuran aslinya */
+    max-height: 460px;
+    object-fit: contain;
     border-radius: 12px 12px 0 0;
 }
 
