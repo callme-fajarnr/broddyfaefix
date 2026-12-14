@@ -37,6 +37,16 @@ use App\Livewire\Admin\Utama\{UtamaList, UtamaForm, UtamaEdit};
 // ============== PUBLIC ROUTES =================
 // ==============================================
 Route::get('/', Home::class)->name('home');
+
+// Cadangan bila symlink public/storage tidak ada (umum di shared hosting).
+// Bila symlink ada, web server melayani file langsung dan route ini tidak terpakai.
+Route::get('/media/{path}', function (string $path) {
+    abort_if(str_contains($path, '..'), 404);
+    $file = storage_path('app/public/img/' . $path);
+    abort_unless(is_file($file), 404);
+
+    return response()->file($file, ['Cache-Control' => 'public, max-age=86400']);
+})->where('path', '.+')->name('media');
 Route::get('/info', Info::class)->name('info');
 Route::get('/collab', Collab::class)->name('collab');
 Route::get('/collab/{id}', CollabDetail::class)->name('collab.detail');

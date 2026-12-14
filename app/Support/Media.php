@@ -44,7 +44,10 @@ class Media
         }
 
         if ($path && Storage::disk('public')->exists('img/' . $path)) {
-            return asset('storage/img/' . $path);
+            // symlink public/storage ada -> pakai langsung; kalau tidak, lewat route /media
+            return is_dir(public_path('storage'))
+                ? asset('storage/img/' . $path)
+                : route('media', ['path' => $path]);
         }
 
         return asset('images/placeholder.svg');
