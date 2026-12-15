@@ -71,8 +71,14 @@
                 @endif
 
                 @if (!empty($info->instagram))
+                    @php
+                        // tampilkan nama akun (mis. @broddyfae) dari alamat Instagram; bila tak terbaca, tulis "Instagram"
+                        $igHandle = trim((string) parse_url($info->instagram, PHP_URL_PATH), '/');
+                        $igHandle = $igHandle !== '' && ! str_contains($igHandle, '/') ? '@' . ltrim($igHandle, '@') : 'Instagram';
+                    @endphp
                     <p>
-                        <a href="{{ \App\Support\Outbound::url('info-instagram', $info) }}" target="_blank" rel="noopener nofollow"><strong>Social Media Business</strong></a>
+                        <strong>Social Media Business:</strong>
+                        <a href="{{ \App\Support\Outbound::url('info-instagram', $info) }}" target="_blank" rel="noopener nofollow">{{ $igHandle }}</a>
                     </p>
                 @endif
 
