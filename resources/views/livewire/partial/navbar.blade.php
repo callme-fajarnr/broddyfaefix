@@ -17,9 +17,9 @@
         <div class="nav-logo">
             <a href="{{ url('/') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">
                 {{-- BRODDYFAE<sup>®</sup> --}}
-                @if ($logo && $logo->logo && file_exists(public_path('storage/img/' . $logo->logo)))
+                @if ($logo && $logo->logo && \Illuminate\Support\Facades\Storage::disk('public')->exists('img/' . $logo->logo))
                     <img 
-                        src="{{ asset('storage/img/' . $logo->logo) }}" 
+                        src="{{ \App\Support\Media::url($logo->logo) }}" 
                         alt="Logo Broddyfae" 
                         class="img-fluid d-block mx-auto"
                         style="max-height: 250px; width: auto; object-fit: contain;"
