@@ -77,9 +77,16 @@
                 @endif
 
                 @if (!empty($info->nomor_booking))
-                    <p>
-                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $info->nomor_booking) }}"><strong>Contact</strong></a>
-                    </p>
+                    @php
+                        // nomor -> format internasional untuk WhatsApp: 0812... menjadi 62812..., "+62 821-..." menjadi 62821...
+                        $wa = preg_replace('/\D+/', '', $info->nomor_booking);
+                        $wa = str_starts_with($wa, '0') ? '62' . substr($wa, 1) : $wa;
+                    @endphp
+                    @if ($wa !== '')
+                        <p>
+                            <a href="https://wa.me/{{ $wa }}" target="_blank" rel="noopener nofollow"><strong>Contact</strong></a>
+                        </p>
+                    @endif
                 @endif
             </div>
         </div>        
