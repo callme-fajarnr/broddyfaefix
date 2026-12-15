@@ -2041,12 +2041,12 @@ main :not(.bi, .page-head, .page-head *, .section-title, .section-title *, .bann
 
 /* file logo berbentuk kotak dengan ruang kosong di atas-bawah: tampilkan bagian tengahnya saja */
 .nav-logo img {
-    /* kotak tetap; logo apa pun ukurannya diperkecil utuh (tidak terpotong) di dalamnya */
-    width: 128px !important;
-    height: 34px !important;
+    /* kotak tetap; logo apa pun ukurannya memenuhi kotak ini (bagian tengah ditampilkan) */
+    width: 140px !important;
+    height: 37px !important;
     max-width: none !important;
     max-height: none !important;
-    object-fit: contain !important;
+    object-fit: cover !important;
 }
 
 /* judul halaman: rapat, tanpa ruang kosong di atas dan bawah */
@@ -2117,8 +2117,8 @@ main :not(.bi, .page-head, .page-head *, .section-title, .section-title *, .bann
     }
 
     .nav-logo img {
-        width: 96px !important;
-        height: 26px !important;
+        width: 104px !important;
+        height: 28px !important;
     }
 
     .nav-left .nav-toggle,
