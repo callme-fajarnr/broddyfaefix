@@ -52,7 +52,6 @@ html {
 .nav-left a:hover,
 .nav-right a:hover {
     color: #4caf50;
-    border-bottom: 1px solid #4caf50;
 }
 
 /* Active → tetap hijau */
@@ -124,7 +123,6 @@ html {
 
 .nav-menu a:hover {
     color: #4caf50;
-    border-bottom: 1px solid #4caf50;
 }
 
 .nav-menu a.active {
@@ -378,6 +376,12 @@ html {
     font-size: 17px;
     line-height: 1.6;
     margin-bottom: 60px;
+}
+
+.content-text,
+.content-text p {
+    text-align: justify;
+    text-justify: inter-word;
 }
 
 .content-text p {
@@ -2037,11 +2041,12 @@ main :not(.bi, .page-head, .page-head *, .section-title, .section-title *, .bann
 
 /* file logo berbentuk kotak dengan ruang kosong di atas-bawah: tampilkan bagian tengahnya saja */
 .nav-logo img {
-    width: 150px !important;
-    height: 40px !important;
+    /* kotak tetap; logo apa pun ukurannya diperkecil utuh (tidak terpotong) di dalamnya */
+    width: 128px !important;
+    height: 34px !important;
     max-width: none !important;
     max-height: none !important;
-    object-fit: cover !important;
+    object-fit: contain !important;
 }
 
 /* judul halaman: rapat, tanpa ruang kosong di atas dan bawah */
@@ -2112,8 +2117,8 @@ main :not(.bi, .page-head, .page-head *, .section-title, .section-title *, .bann
     }
 
     .nav-logo img {
-        width: 112px !important;
-        height: 30px !important;
+        width: 96px !important;
+        height: 26px !important;
     }
 
     .nav-left .nav-toggle,

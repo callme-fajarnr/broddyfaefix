@@ -15,7 +15,7 @@
         @empty
             <div class="text-center text-muted py-5 mg-empty">
                 <i class="bi bi-box-seam fs-3 d-block mb-2"></i>
-                Belum ada souvenir tersedia.
+                No souvenirs available yet.
             </div>
         @endforelse
     </div>

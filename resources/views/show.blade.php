@@ -86,10 +86,10 @@
 
                 <i class="bi bi-calendar-x"></i>
 
-                <h4>Belum Ada Jadwal Show</h4>
+                <h4>No Shows Scheduled</h4>
 
                 <p>
-                    Jadwal penampilan akan diumumkan segera.
+                    Show dates will be announced soon.
                 </p>
 
             </div>

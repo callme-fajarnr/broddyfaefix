@@ -38,7 +38,7 @@
           </div>
         </div>
       @empty
-        <p class="text-center text-muted mt-4">Belum ada film yang ditambahkan.</p>
+        <p class="text-center text-muted mt-4">No films have been added yet.</p>
       @endforelse
 
       {{ $films->links('vendor.pagination.public') }}  

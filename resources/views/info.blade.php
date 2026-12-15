@@ -17,11 +17,11 @@
                 {{-- <img src="https://placebear.com/420/590"  alt="Foto Profil"> --}}
                 @if ($info && $info->image)
                     <img src="{{ \App\Support\Media::url($info->image) }}" 
-                         alt="Foto Profil" 
+                         alt="Profile photo" 
                          class="img-fluid rounded shadow-sm"
                          style="max-width: 420px; height: auto; object-fit: cover;">
                 @else
-                    <img src="https://placehold.co/420x590" alt="Foto Default" class="rounded">
+                    <img src="https://placehold.co/420x590" alt="Default photo" class="rounded">
                 @endif
             </div>
         
@@ -30,7 +30,7 @@
                 @if ($info && $info->deskripsi)
                     {!! nl2br(e($info->deskripsi)) !!}
                 @else
-                    <p>Belum ada informasi biografi.</p>
+                    <p>No biography information yet.</p>
                 @endif
             </div>
         
@@ -67,23 +67,15 @@
                     </p>
                 @endif
 
-                @if (!empty($info->email_label))
+                @if (!empty($info->instagram))
                     <p>
-                        <strong>Label:</strong>
-                        <a href="mailto:{{ $info->email_label }}">{{ $info->email_label }}</a>
-                    </p>
-                @endif
-
-                @if (!empty($info->email_booking))
-                    <p>
-                        <strong>Booking:</strong>
-                        <a href="mailto:{{ $info->email_booking }}">{{ $info->email_booking }}</a>
+                        <a href="{{ \App\Support\Outbound::url('info-instagram', $info) }}" target="_blank" rel="noopener nofollow"><strong>Social Media Business</strong></a>
                     </p>
                 @endif
 
                 @if (!empty($info->nomor_booking))
                     <p>
-                        <strong>Nomor Booking:</strong>
+                        <strong>Contact:</strong>
                         <a href="tel:{{ preg_replace('/[^0-9+]/', '', $info->nomor_booking) }}">{{ $info->nomor_booking }}</a>
                     </p>
                 @endif

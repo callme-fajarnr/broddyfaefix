@@ -10,7 +10,7 @@
         @if ($merch->priceLabel())
             <p class="pd-price">{{ $merch->priceLabel() }}</p>
         @endif
-        <p class="pd-line">Rilisan: {{ $merch->rilisan }}</p>
+        <p class="pd-line">Release: {{ $merch->rilisan }}</p>
 
         @if ($merch->deskripsi)
             <h2 class="pd-heading">Details</h2>
@@ -31,7 +31,7 @@
         @if (count($photos) > 1)
             <div class="pd-thumbs">
                 @foreach ($photos as $i => $url)
-                    <button type="button" :class="{ on: active === {{ $i }} }" aria-label="Lihat foto {{ $i + 1 }}"
+                    <button type="button" :class="{ on: active === {{ $i }} }" aria-label="View photo {{ $i + 1 }}"
                         @click="document.getElementById('foto-{{ $i }}').scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' })">
                         <img src="{{ $url }}" alt="" loading="lazy">
                     </button>
@@ -54,7 +54,7 @@
 
         @if ($merch->size_chart)
             <h2 class="pd-heading">Size chart</h2>
-            <button type="button" class="pd-chart" @click="zoom = true" aria-label="Perbesar size chart">
+            <button type="button" class="pd-chart" @click="zoom = true" aria-label="Enlarge size chart">
                 <img src="{{ \App\Support\Media::url($merch->size_chart) }}" alt="Size chart {{ $merch->nama }}" loading="lazy">
             </button>
 
@@ -66,7 +66,7 @@
         @if ($merch->sold)
             <span class="pd-button is-sold">Sold out</span>
         @elseif ($merch->link_shopee)
-            <a class="pd-button" href="{{ \App\Support\Outbound::url('shopee', $merch) }}" target="_blank" rel="noopener nofollow">Beli di Shopee</a>
+            <a class="pd-button" href="{{ \App\Support\Outbound::url('shopee', $merch) }}" target="_blank" rel="noopener nofollow">ORDER</a>
         @endif
     </div>
     </aside>

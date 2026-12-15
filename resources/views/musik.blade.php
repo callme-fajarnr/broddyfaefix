@@ -48,7 +48,7 @@
         @empty
             <div class="text-center text-muted py-5 w-100">
                 <i class="bi bi-music-note-list fs-3 d-block mb-2"></i>
-                Belum ada musik rilis.
+                No music releases yet.
             </div>
         @endforelse
     </div>

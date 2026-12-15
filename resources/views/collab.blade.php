@@ -28,7 +28,7 @@
             @empty
                 <div class="text-center text-muted py-5 w-100">
                     <i class="bi bi-person-video3 fs-3 d-block mb-2"></i>
-                    Belum ada kolaborasi.
+                    No collaborations yet.
                 </div>
             @endforelse
         </div>
