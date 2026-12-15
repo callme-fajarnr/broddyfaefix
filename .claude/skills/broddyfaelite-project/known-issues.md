@@ -17,3 +17,8 @@ Belum dikerjakan:
 - `vendor.zip` masih ikut di git.
 - Sisa scaffold tidak terpakai: `welcome.blade.php`, `views/baru`, config Vite/Tailwind.
 - Baris `visitors` lama masih berisi `livewire/update` dan data seeder.
+
+## Hosting (Hostinger, broddyfae.com) — diperbarui 2026-12-15
+- `symlink()`, `exec()`, `proc_open` dimatikan: `storage:link` dan `composer install` gagal di server. Gambar (`storage/app/public/img/`) disalin manual; `/storage/img/...` dilayani route `media` di `routes/web.php`. Cek kecocokan nama gambar: `php artisan images:check`.
+- Proyek ada di root `public_html`; `.htaccess` di root meneruskan ke `public/` dan menutup file internal.
+- DB produksi sudah benar: revisi hanya boleh menyentuh view/CSS/kode, jangan migrasi/seed tanpa izin.
