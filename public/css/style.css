@@ -2277,3 +2277,33 @@ main :not(.bi, .page-head, .page-head *, .section-title, .section-title *, .bann
         height: calc(100vh - var(--header-h, 42px) - var(--footer-h, 40px));
     }
 }
+
+
+/* ===== Info: deskripsi rata kanan-kiri ===== */
+.content-text p {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+}
+
+/* ===== Musik: tombol link tidak boleh terpotong di layar sempit ===== */
+.music-links .btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .card-body-merch {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .music-links {
+        gap: 6px !important;
+    }
+
+    .music-links .btn {
+        padding: 4px 10px !important;
+        font-size: 12px;
+    }
+}

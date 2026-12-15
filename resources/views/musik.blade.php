@@ -21,7 +21,7 @@
                     </p>
 
                     <!-- 🔗 Tombol Link Musik -->
-                    <div class="d-flex justify-content-center gap-2">
+                    <div class="d-flex justify-content-center flex-wrap gap-2 music-links">
                         @if(!empty($musik->link_direct))
                             <a href="{{ \App\Support\Outbound::url('direct', $musik) }}" target="_blank" rel="noopener nofollow" 
                             class="btn btn-outline-primary btn-sm d-flex align-items-center gap-1 rounded-pill px-3">

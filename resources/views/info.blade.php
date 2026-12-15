@@ -28,7 +28,10 @@
             <!-- BIO SECTION -->
             <div id="bio" class="content-text">
                 @if ($info && $info->deskripsi)
-                    {!! nl2br(e($info->deskripsi)) !!}
+                    {{-- paragraf dipisah baris kosong; enter tunggal dianggap spasi supaya teks bisa rata kanan-kiri --}}
+                    @foreach (preg_split('/\R{2,}/', trim($info->deskripsi)) as $paragraph)
+                        <p>{{ preg_replace('/\s*\R\s*/', ' ', $paragraph) }}</p>
+                    @endforeach
                 @else
                     <p>No biography information yet.</p>
                 @endif
