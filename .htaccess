@@ -7,7 +7,10 @@
     RewriteRule (^|/)\.(?!well-known) - [F,L]
 
     # Kode aplikasi dan dependensi tidak boleh dibuka dari web
-    RewriteRule ^(app|bootstrap|config|database|lang|resources|routes|tests|vendor|node_modules)(/|$) - [F,L]
+    RewriteRule ^(app|bootstrap|config|database|lang|resources|routes|tests|node_modules)(/|$) - [F,L]
+    # vendor/ ditutup, KECUALI /vendor/livewire/... (JavaScript Livewire di public/vendor/livewire,
+    # tanpa itu login, lupa password, dan form admin tidak jalan). Tetap diteruskan ke public/.
+    RewriteRule ^vendor(?!/livewire/)(/|$) - [F,L]
     RewriteRule ^(artisan|vendor\.zip)$ - [F,L]
     RewriteRule ^[^/]+\.(json|lock|xml|md|yml|yaml|zip|log)$ - [F,L]
     RewriteRule ^[^/]*config\.js$ - [F,L]

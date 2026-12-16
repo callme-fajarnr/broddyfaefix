@@ -22,3 +22,4 @@ Belum dikerjakan:
 - `symlink()`, `exec()`, `proc_open` dimatikan: `storage:link` dan `composer install` gagal di server. Gambar (`storage/app/public/img/`) disalin manual; `/storage/img/...` dilayani route `media` di `routes/web.php`. Cek kecocokan nama gambar: `php artisan images:check`.
 - Proyek ada di root `public_html`; `.htaccess` di root meneruskan ke `public/` dan menutup file internal.
 - DB produksi sudah benar: revisi hanya boleh menyentuh view/CSS/kode, jangan migrasi/seed tanpa izin.
+- `.htaccess` root menutup `vendor/` kecuali `/vendor/livewire/` (JS Livewire dari `public/vendor/livewire`); jangan diblokir lagi.
