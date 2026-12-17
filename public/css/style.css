@@ -1532,7 +1532,7 @@ html {
 .mg-card:hover,
 .mg-card:focus-visible {
     color: #000;
-    border-color: #4caf50;
+    border-color: #520000;
 }
 
 .mg-photo {
@@ -1719,7 +1719,7 @@ html {
     width: 100%;
     padding: 8px;
     background: #fff;
-    border: 1px dotted #4caf50;
+    border: 1px dotted #520000;
     cursor: zoom-in;
 }
 
@@ -1776,7 +1776,7 @@ html {
 }
 
 .pd-thumbs button.on {
-    border-color: #4caf50;
+    border-color: #520000;
 }
 
 .pd-thumbs img {
@@ -1974,7 +1974,7 @@ main :not(.bi, .page-head, .page-head *, .section-title, .section-title *, .bann
     .scroll-content .contact-links:hover,
     .pd-side-inner:hover,
     .pd-track img:hover {
-        outline-color: #4caf50;
+        outline-color: #520000;
     }
 }
 
