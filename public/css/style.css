@@ -2288,8 +2288,14 @@ main :not(.bi, .page-head, .page-head *, .section-title, .section-title *, .bann
 }
 
 /* ===== Musik: tombol link tidak boleh terpotong di layar sempit ===== */
+.music-links {
+    gap: 6px !important;
+}
+
 .music-links .btn {
     white-space: nowrap;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
 }
 
 @media (max-width: 480px) {
