@@ -1526,13 +1526,13 @@ html {
     text-align: center;
     color: #000;
     text-decoration: none;
-    border: 1px dotted transparent;
+    border: 1.5px dotted transparent;
 }
 
 .mg-card:hover,
 .mg-card:focus-visible {
     color: #000;
-    border-color: #520000;
+    border-color: #8b0000;
 }
 
 .mg-photo {
@@ -1719,7 +1719,7 @@ html {
     width: 100%;
     padding: 8px;
     background: #fff;
-    border: 1px dotted #520000;
+    border: 1.5px dotted #8b0000;
     cursor: zoom-in;
 }
 
@@ -1776,7 +1776,7 @@ html {
 }
 
 .pd-thumbs button.on {
-    border-color: #520000;
+    border-color: #8b0000;
 }
 
 .pd-thumbs img {
@@ -1944,7 +1944,7 @@ main :not(.bi, .page-head, .page-head *, .section-title, .section-title *, .bann
     .scroll-content .content-text,
     .scroll-content .contact-links,
     .pd-side-inner {
-        outline: 1px dotted transparent;
+        outline: 1.5px dotted transparent;
         outline-offset: 8px;
     }
 
@@ -1960,7 +1960,7 @@ main :not(.bi, .page-head, .page-head *, .section-title, .section-title *, .bann
     }
 
     .pd-track img {
-        outline: 1px dotted transparent;
+        outline: 1.5px dotted transparent;
         outline-offset: 4px;
     }
 
@@ -1974,7 +1974,7 @@ main :not(.bi, .page-head, .page-head *, .section-title, .section-title *, .bann
     .scroll-content .contact-links:hover,
     .pd-side-inner:hover,
     .pd-track img:hover {
-        outline-color: #520000;
+        outline-color: #8b0000;
     }
 }
 
